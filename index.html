@@ -1,35 +1,55 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>FloraDesk | Gestion de pépinière</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: "#355E45",
+                        leaf: "#6B9072",
+                        sage: "#E5EEDF",
+                        cream: "#FAF8F2",
+                        lavender: "#EDE5F3",
+                        mauve: "#9C83AC",
+                        ink: "#304237"
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-I
-<body>
-    
+
+<body class="bg-cream text-ink min-h-screen">
+
+<!-- ================= HEADER ================= -->
+<header class="bg-white border-b border-green-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+
+        <a href="#accueil" class="flex items-center gap-2">
+            <span class="text-3xl">🌿</span>
+            <div>
+                <h1 class="text-2xl font-bold text-forest">FloraDesk</h1>
+                <p class="text-xs text-gray-500">Le jardin bien organisé</p>
+            </div>
+        </a>
+
+        <nav class="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm font-medium">
+            <a href="#accueil" class="hover:text-leaf transition">Accueil</a>
+            <a href="#inventaire" class="hover:text-leaf transition">Inventaire</a>
+            <a href="#alertes" class="hover:text-leaf transition">Alertes</a>
+            <a href="#meteo" class="hover:text-leaf transition">Météo</a>
+            <a href="#ajouter" class="hover:text-leaf transition">Ajouter</a>
+        </nav>
+
+    </div>
+</header>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</body>
-</html>
