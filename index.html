@@ -113,5 +113,35 @@
 
             </div>
 
+ <!-- SEARCH & FILTER -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
 
-           
+                <div>
+                    <label for="recherche" class="sr-only">Rechercher une plante</label>
+
+                    <input
+                        id="recherche"
+                        type="search"
+                        placeholder="🔍 Rechercher une plante..."
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-leaf">
+                </div>
+
+                <div>
+                    <label for="categorie" class="sr-only">Filtrer par catégorie</label>
+
+                    <select
+                        id="categorie"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+                        <option value="">Toutes les catégories</option>
+                        <option value="aromatique">Aromatiques</option>
+                        <option value="interieur">Plantes d'intérieur</option>
+                        <option value="ornementale">Ornementales</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+
+            
