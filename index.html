@@ -114,34 +114,59 @@
             </div>
 
  <!-- SEARCH & FILTER -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+        
+<!-- SEARCH, FILTER & SORT -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
 
-                <div>
-                    <label for="recherche" class="sr-only">Rechercher une plante</label>
+    <!-- RECHERCHE -->
+    <div>
+        <label for="recherche" class="sr-only">Rechercher une plante</label>
 
-                    <input
-                        id="recherche"
-                        type="search"
-                        placeholder="🔍 Rechercher une plante..."
-                        class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-leaf">
-                </div>
+        <input
+            id="recherche"
+            type="search"
+            placeholder="🔍 Rechercher une plante..."
+            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-leaf">
+    </div>
 
-                <div>
-                    <label for="categorie" class="sr-only">Filtrer par catégorie</label>
+    <!-- FILTRE PAR CATEGORIE -->
+    <div>
+        <label for="categorie" class="sr-only">Filtrer par catégorie</label>
 
-                    <select
-                        id="categorie"
-                        class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
+        <select
+            id="categorie"
+            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
 
-                        <option value="">Toutes les catégories</option>
-                        <option value="aromatique">Aromatiques</option>
-                        <option value="interieur">Plantes d'intérieur</option>
-                        <option value="ornementale">Ornementales</option>
+            <option value="">Toutes les catégories</option>
+            <option value="aromatique">Aromatiques</option>
+            <option value="interieur">Plantes d'intérieur</option>
+            <option value="ornementale">Ornementales</option>
+            <option value="fruitier">Plantes fruitières</option>
+            <option value="exterieur">Plantes d'extérieur</option>
 
-                    </select>
-                </div>
+        </select>
+    </div>
 
-            </div>
+    <!-- TRI -->
+    <div>
+        <label for="tri" class="sr-only">Trier les plantes</label>
+
+        <select
+            id="tri"
+            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+            <option value="">Trier par...</option>
+            <option value="nom-asc">Nom : A → Z</option>
+            <option value="nom-desc">Nom : Z → A</option>
+            <option value="prix-asc">Prix : croissant</option>
+            <option value="prix-desc">Prix : décroissant</option>
+            <option value="quantite-asc">Stock : croissant</option>
+            <option value="quantite-desc">Stock : décroissant</option>
+
+        </select>
+    </div>
+
+</div>
 
 
             <!-- PLANTS GRID -->
