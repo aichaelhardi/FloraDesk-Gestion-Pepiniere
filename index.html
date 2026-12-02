@@ -1,868 +1,547 @@
-
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk | Gestion de pépinière</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        forest: "#355E45",
-                        leaf: "#6B9072",
-                        sage: "#E5EEDF",
-                        cream: "#FAF8F2",
-                        lavender: "#EDE5F3",
-                        mauve: "#9C83AC",
-                        ink: "#304237"
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./src/output.css">
 </head>
 
 <body class="bg-cream text-ink min-h-screen">
 
-<!-- ================= HEADER ================= -->
-<header class="bg-white border-b border-green-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+    <!-- ================= HEADER ================= -->
+    <header class="bg-white border-b border-green-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
 
-        <a href="#accueil" class="flex items-center gap-2">
-            <span class="text-3xl">🌿</span>
-            <div>
-                <h1 class="text-2xl font-bold text-forest">FloraDesk</h1>
-                <p class="text-xs text-gray-500">Le jardin bien organisé</p>
-            </div>
-        </a>
-
-        <nav class="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm font-medium">
-            <a href="#accueil" class="hover:text-leaf transition">Accueil</a>
-            <a href="#inventaire" class="hover:text-leaf transition">Inventaire</a>
-            <a href="#alertes" class="hover:text-leaf transition">Alertes</a>
-            <a href="#meteo" class="hover:text-leaf transition">Météo</a>
-            <a href="#ajouter" class="hover:text-leaf transition">Ajouter</a>
-        </nav>
-
-    </div>
-</header>
-
-
-<!-- ================= HERO ================= -->
-<section id="accueil" class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-
-    <div class="bg-sage rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center">
-
-        <div class="p-6 sm:p-10">
-            <span class="inline-block bg-white text-forest px-3 py-1 rounded-full text-xs font-semibold mb-4">
-                🌱 Gestion de pépinière
-            </span>
-
-            <h2 class="text-3xl sm:text-4xl font-bold leading-tight text-forest mb-4">
-                Cultivez votre jardin,
-                <span class="text-leaf">organisez votre quotidien.</span>
-            </h2>
-
-            <p class="text-gray-600 leading-relaxed mb-6">
-                Retrouvez vos plantes, surveillez votre stock et
-                organisez votre pépinière en toute simplicité.
-            </p>
-
-            <a href="#inventaire"
-               class="inline-block bg-forest text-white px-5 py-3 rounded-xl hover:bg-leaf transition font-medium">
-                Découvrir l'inventaire →
-            </a>
-        </div>
-
-        <div class="h-64 md:h-full min-h-64">
-            <img
-                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80"
-                alt="Jardin de plantes"
-                class="w-full h-full object-cover">
-        </div>
-
-    </div>
-</section>
-
-<!-- ================= MAIN CONTENT ================= -->
-<main class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
-
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-
-        <!-- ================= INVENTAIRE ================= -->
-        <section id="inventaire"
-                 class="lg:col-span-2 bg-white rounded-2xl border border-green-100 p-4 sm:p-6">
-
-            <!-- INVENTORY HEADER -->
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
-
+            <a href="#accueil" class="flex items-center gap-2">
+                <span class="text-3xl">🌿</span>
                 <div>
-                    <h2 class="text-xl font-bold text-forest">🌿 Mon inventaire</h2>
-                    <p class="text-sm text-gray-500 mt-1">Retrouvez vos plantes facilement.</p>
+                    <h1 class="text-2xl font-bold text-forest">FloraDesk</h1>
+                    <p class="text-xs text-gray-500">Le jardin bien organisé</p>
                 </div>
-
-                <a href="#ajouter"
-                   class="bg-forest text-white px-4 py-2 rounded-xl text-sm hover:bg-leaf transition">
-                    + Ajouter une plante
-                </a>
-
-            </div>
-
- <!-- SEARCH & FILTER -->
-        
-<!-- SEARCH, FILTER & SORT -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
-
-    <!-- RECHERCHE -->
-    <div>
-        <label for="recherche" class="sr-only">Rechercher une plante</label>
-
-        <input
-            id="recherche"
-            type="search"
-            placeholder="🔍 Rechercher une plante..."
-            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-leaf">
-    </div>
-
-    <!-- FILTRE PAR CATEGORIE -->
-    <div>
-        <label for="categorie" class="sr-only">Filtrer par catégorie</label>
-
-        <select
-            id="categorie"
-            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
-
-            <option value="">Toutes les catégories</option>
-            <option value="aromatique">Aromatiques</option>
-            <option value="interieur">Plantes d'intérieur</option>
-            <option value="ornementale">Ornementales</option>
-            <option value="fruitier">Plantes fruitières</option>
-            <option value="exterieur">Plantes d'extérieur</option>
-
-        </select>
-    </div>
-
-    <!-- TRI -->
-    <div>
-        <label for="tri" class="sr-only">Trier les plantes</label>
-
-        <select
-            id="tri"
-            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
-
-            <option value="">Trier par...</option>
-            <option value="nom-asc">Nom : A → Z</option>
-            <option value="nom-desc">Nom : Z → A</option>
-            <option value="prix-asc">Prix : croissant</option>
-            <option value="prix-desc">Prix : décroissant</option>
-            <option value="quantite-asc">Stock : croissant</option>
-            <option value="quantite-desc">Stock : décroissant</option>
-
-        </select>
-    </div>
-
-</div>
-
-
-            <!-- PLANTS GRID -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                <!-- BASILIC -->
-                <article class="border border-green-100 rounded-2xl overflow-hidden hover:shadow-md transition">
-
-                    <div class="relative h-44">
-                        <img
-                            src="https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=800&q=80"
-                            alt="Basilic"
-                            class="w-full h-full object-cover">
-
-                        <span class="absolute top-3 left-3 bg-white/90 text-forest text-xs px-3 py-1 rounded-full font-medium">
-                            Aromatique
-                        </span>
-                    </div>
-
-                    <div class="p-4">
-
-                        <div class="flex justify-between items-start gap-2">
-                            <div>
-                                <h3 class="font-bold text-lg text-forest">Basilic</h3>
-                                <p class="text-xs italic text-gray-400">Ocimum basilicum</p>
-                            </div>
-
-                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded-lg text-xs">
-                                Disponible
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
-
-                            <div class="bg-cream rounded-xl p-3">
-                                <p class="text-gray-500 text-xs">Quantité</p>
-                                <p class="font-semibold mt-1">46 unités</p>
-                            </div>
-
-                            <div class="bg-cream rounded-xl p-3">
-                                <p class="text-gray-500 text-xs">Prix</p>
-                                <p class="font-semibold mt-1">15 DH</p>
-                            </div>
-
-                        </div>
-
-                        <p class="text-xs text-gray-500 mt-3">💧 Arrosage fréquent</p>
-
-                        <div class="flex gap-2 mt-4">
-
-                            <button type="button"
-                                    class="flex-1 border border-green-100 text-forest py-2 rounded-lg text-sm hover:bg-sage transition">
-                                Modifier
-                            </button>
-
-                            <button type="button"
-                                    class="flex-1 border border-red-100 text-red-500 py-2 rounded-lg text-sm hover:bg-red-50 transition">
-                                Supprimer
-                            </button>
-
-                        </div>
-
-                    </div>
-                </article>
-
-
-                <!-- ROMARIN -->
-                <article class="border border-green-100 rounded-2xl overflow-hidden hover:shadow-md transition">
-
-                    <div class="relative h-44">
-                        <img
-                            src="https://images.unsplash.com/photo-1603905179659-8c4c3e8c0a8d?auto=format&fit=crop&w=800&q=80"
-                            alt="Romarin"
-                            class="w-full h-full object-cover">
-
-                        <span class="absolute top-3 left-3 bg-white/90 text-forest text-xs px-3 py-1 rounded-full font-medium">
-                            Aromatique
-                        </span>
-                    </div>
-
-                    <div class="p-4">
-
-                        <div class="flex justify-between items-start gap-2">
-                            <div>
-                                <h3 class="font-bold text-lg text-forest">Romarin</h3>
-                                <p class="text-xs italic text-gray-400">Rosmarinus officinalis</p>
-                            </div>
-
-                            <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-lg text-xs">
-                                Stock faible
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
-
-                            <div class="bg-cream rounded-xl p-3">
-                                <p class="text-gray-500 text-xs">Quantité</p>
-                                <p class="font-semibold mt-1">3 unités</p>
-                            </div>
-
-                            <div class="bg-cream rounded-xl p-3">
-                                <p class="text-gray-500 text-xs">Prix</p>
-                                <p class="font-semibold mt-1">20 DH</p>
-                            </div>
-
-                        </div>
-
-                        <p class="text-xs text-gray-500 mt-3">💧 Arrosage faible</p>
-
-                        <div class="flex gap-2 mt-4">
-
-                            <button type="button"
-                                    class="flex-1 border border-green-100 text-forest py-2 rounded-lg text-sm hover:bg-sage transition">
-                                Modifier
-                            </button>
-
-                            <button type="button"
-                                    class="flex-1 border border-red-100 text-red-500 py-2 rounded-lg text-sm hover:bg-red-50 transition">
-                                Supprimer
-                            </button>
-
-                        </div>
-
-                    </div>
-                </article>
-
-
-                <!-- MONSTERA -->
-                <article class="border border-green-100 rounded-2xl overflow-hidden hover:shadow-md transition">
-
-                    <div class="relative h-44">
-                        <img
-                            src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=800&q=80"
-                            alt="Monstera"
-                            class="w-full h-full object-cover">
-
-                        <span class="absolute top-3 left-3 bg-white/90 text-forest text-xs px-3 py-1 rounded-full font-medium">
-                            Plante d'intérieur
-                        </span>
-                    </div>
-
-                    <div class="p-4">
-
-                        <div class="flex justify-between items-start gap-2">
-                            <div>
-                                <h3 class="font-bold text-lg text-forest">Monstera</h3>
-                                <p class="text-xs italic text-gray-400">Monstera deliciosa</p>
-                            </div>
-
-                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded-lg text-xs">
-                                Disponible
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
-
-                            <div class="bg-cream rounded-xl p-3">
-                                <p class="text-gray-500 text-xs">Quantité</p>
-                                <p class="font-semibold mt-1">12 unités</p>
-                            </div>
-
-                            <div class="bg-cream rounded-xl p-3">
-                                <p class="text-gray-500 text-xs">Prix</p>
-                                <p class="font-semibold mt-1">120 DH</p>
-                            </div>
-
-                        </div>
-
-                        <p class="text-xs text-gray-500 mt-3">💧 Arrosage modéré</p>
-
-                        <div class="flex gap-2 mt-4">
-
-                            <button type="button"
-                                    class="flex-1 border border-green-100 text-forest py-2 rounded-lg text-sm hover:bg-sage transition">
-                                Modifier
-                            </button>
-
-                            <button type="button"
-                                    class="flex-1 border border-red-100 text-red-500 py-2 rounded-lg text-sm hover:bg-red-50 transition">
-                                Supprimer
-                            </button>
-
-                        </div>
-
-                    </div>
-                </article>
-
-
-                <!-- ORCHIDEE -->
-                <article class="border border-green-100 rounded-2xl overflow-hidden hover:shadow-md transition">
-
-                    <div class="relative h-44">
-                        <img
-                            src="https://images.unsplash.com/photo-1566920859986-3d8f9f6f2c3c?auto=format&fit=crop&w=800&q=80"
-                            alt="Orchidée"
-                            class="w-full h-full object-cover">
-
-                        <span class="absolute top-3 left-3 bg-white/90 text-forest text-xs px-3 py-1 rounded-full font-medium">
-                            Ornementale
-                        </span>
-                    </div>
-
-                    <div class="p-4">
-
-                        <div class="flex justify-between items-start gap-2">
-                            <div>
-                                <h3 class="font-bold text-lg text-forest">Orchidée</h3>
-                                <p class="text-xs italic text-gray-400">Phalaenopsis</p>
-                            </div>
-
-                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded-lg text-xs">
-                                Disponible
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
-
-                            <div class="bg-cream rounded-xl p-3">
-                                <p class="text-gray-500 text-xs">Quantité</p>
-                                <p class="font-semibold mt-1">8 unités</p>
-                            </div>
-
-                            <div class="bg-cream rounded-xl p-3">
-                                <p class="text-gray-500 text-xs">Prix</p>
-                                <p class="font-semibold mt-1">90 DH</p>
-                            </div>
-
-                        </div>
-
-                        <p class="text-xs text-gray-500 mt-3">💧 Arrosage modéré</p>
-
-                        <div class="flex gap-2 mt-4">
-
-                            <button type="button"
-                                    class="flex-1 border border-green-100 text-forest py-2 rounded-lg text-sm hover:bg-sage transition">
-                                Modifier
-                            </button>
-
-                            <button type="button"
-                                    class="flex-1 border border-red-100 text-red-500 py-2 rounded-lg text-sm hover:bg-red-50 transition">
-                                Supprimer
-                            </button>
-
-                        </div>
-
-                    </div>
-                </article>
-
-            </div>
-
-
-            <!-- PAGINATION -->
-            <nav aria-label="Pagination des plantes"
-                 class="flex justify-center items-center mt-5">
-
-                <div class="flex items-center gap-2">
-
-                    <button type="button"
-                            aria-label="Page précédente"
-                            class="px-3 py-2 rounded-lg border border-green-100 bg-white text-gray-500 hover:bg-sage transition text-sm">
-                        ←
-                    </button>
-
-                    <button type="button"
-                            aria-current="page"
-                            class="w-10 h-10 rounded-lg bg-forest text-white font-semibold text-sm">
-                        1
-                    </button>
-
-                    <button type="button"
-                            class="w-10 h-10 rounded-lg border border-green-100 bg-white hover:bg-sage transition text-sm">
-                        2
-                    </button>
-
-                    <button type="button"
-                            class="w-10 h-10 rounded-lg border border-green-100 bg-white hover:bg-sage transition text-sm">
-                        3
-                    </button>
-
-                    <button type="button"
-                            aria-label="Page suivante"
-                            class="px-3 py-2 rounded-lg border border-green-100 bg-white text-gray-500 hover:bg-sage transition text-sm">
-                        →
-                    </button>
-
-                </div>
-
+            </a>
+
+            <nav class="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm font-medium">
+                <a href="#accueil" class="hover:text-leaf transition">Accueil</a>
+                <a href="#inventaire" class="hover:text-leaf transition">Inventaire</a>
+                <a href="#alertes" class="hover:text-leaf transition">Alertes</a>
+                <a href="#meteo" class="hover:text-leaf transition">Météo</a>
+                <a href="#ajouter" class="hover:text-leaf transition">Ajouter</a>
             </nav>
 
-            <p class="text-center text-xs text-gray-400 mt-2">
-                Page 1 sur 3
-            </p>
+        </div>
+    </header>
 
 
-            <!-- STOCK ALERT -->
-            <section id="alertes"
-                     class="mt-6 bg-orange-50 border border-orange-100 rounded-2xl p-4">
+    <!-- ================= HERO ================= -->
+    <section id="accueil" class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
 
-                <div class="flex items-start gap-3">
+        <div class="bg-sage rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center">
 
-                    <div class="bg-orange-100 rounded-xl p-3 text-xl">
-                        ⚠️
+            <div class="p-6 sm:p-10">
+                <span class="inline-block bg-white text-forest px-3 py-1 rounded-full text-xs font-semibold mb-4">
+                    🌱 Gestion de pépinière
+                </span>
+
+                <h2 class="text-3xl sm:text-4xl font-bold leading-tight text-forest mb-4">
+                    Cultivez votre jardin,
+                    <span class="text-leaf">organisez votre quotidien.</span>
+                </h2>
+
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Retrouvez vos plantes, surveillez votre stock et
+                    organisez votre pépinière en toute simplicité.
+                </p>
+
+                <a href="#inventaire"
+                    class="inline-block bg-forest text-white px-5 py-3 rounded-xl hover:bg-leaf transition font-medium">
+                    Découvrir l'inventaire →
+                </a>
+            </div>
+
+            <div class="h-64 md:h-full min-h-64">
+                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80"
+                    alt="Jardin de plantes" class="w-full h-full object-cover">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+
+            <!-- ================= INVENTAIRE ================= -->
+            <section id="inventaire" class="lg:col-span-2 bg-white rounded-2xl border border-green-100 p-4 sm:p-6">
+
+                <!-- INVENTORY HEADER -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
+
+                    <div>
+                        <h2 class="text-xl font-bold text-forest">🌿 Mon inventaire</h2>
+                        <p class="text-sm text-gray-500 mt-1">Retrouvez vos plantes facilement.</p>
                     </div>
 
-                    <div class="flex-1">
+                    <a href="#ajouter"
+                        class="bg-forest text-white px-4 py-2 rounded-xl text-sm hover:bg-leaf transition">
+                        + Ajouter une plante
+                    </a>
 
-                        <h3 class="font-bold text-orange-800">Alerte de stock</h3>
+                </div>
 
-                        <p class="text-sm text-orange-700 mt-1">
-                            Une plante nécessite votre attention.
-                        </p>
+                <!-- SEARCH & FILTER -->
 
-                        <div class="bg-white rounded-xl p-3 mt-3 flex flex-col sm:flex-row justify-between gap-3">
+                <!-- SEARCH, FILTER & SORT -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
 
-                            <div>
-                                <p class="font-semibold text-gray-800">Romarin</p>
-                                <p class="text-xs text-gray-500">
-                                    Stock actuel : 3 unités
-                                </p>
-                            </div>
+                    <!-- RECHERCHE -->
+                    <div>
+                        <label for="recherche" class="sr-only">Rechercher une plante</label>
 
-                            <div class="text-sm text-orange-700 font-medium">
-                                Minimum : 5 unités
+                        <input id="recherche" type="search" placeholder="🔍 Rechercher une plante..."
+                            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-leaf">
+                    </div>
+
+                    <!-- FILTRE PAR CATEGORIE -->
+                    <div>
+                        <label for="categorie" class="sr-only">Filtrer par catégorie</label>
+
+                        <select id="categorie"
+                            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+                            <option value="">Toutes les catégories</option>
+                            <option value="aromatique">Aromatiques</option>
+                            <option value="interieur">Plantes d'intérieur</option>
+                            <option value="ornementale">Ornementales</option>
+                            <option value="fruitier">Plantes fruitières</option>
+                            <option value="exterieur">Plantes d'extérieur</option>
+
+                        </select>
+                    </div>
+
+                    <!-- TRI -->
+                    <div>
+                        <label for="tri" class="sr-only">Trier les plantes</label>
+
+                        <select id="tri"
+                            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+                            <option value="">Trier par...</option>
+                            <option value="nom-asc">Nom : A → Z</option>
+                            <option value="nom-desc">Nom : Z → A</option>
+                            <option value="prix-asc">Prix : croissant</option>
+                            <option value="prix-desc">Prix : décroissant</option>
+                            <option value="quantite-asc">Stock : croissant</option>
+                            <option value="quantite-desc">Stock : décroissant</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- PLANTS GRID -->
+                <div id="plants-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                </div>
+
+                <!-- PAGINATION -->
+                <nav aria-label="Pagination des plantes" class="flex justify-center items-center mt-5">
+
+                    <div class="flex items-center gap-2">
+
+                        <button type="button" aria-label="Page précédente"
+                            class="px-3 py-2 rounded-lg border border-green-100 bg-white text-gray-500 hover:bg-sage transition text-sm">
+                            ←
+                        </button>
+
+                        <button type="button" aria-current="page"
+                            class="w-10 h-10 rounded-lg bg-forest text-white font-semibold text-sm">
+                            1
+                        </button>
+
+                        <button type="button"
+                            class="w-10 h-10 rounded-lg border border-green-100 bg-white hover:bg-sage transition text-sm">
+                            2
+                        </button>
+
+                        <button type="button"
+                            class="w-10 h-10 rounded-lg border border-green-100 bg-white hover:bg-sage transition text-sm">
+                            3
+                        </button>
+
+                        <button type="button" aria-label="Page suivante"
+                            class="px-3 py-2 rounded-lg border border-green-100 bg-white text-gray-500 hover:bg-sage transition text-sm">
+                            →
+                        </button>
+
+                    </div>
+
+                </nav>
+
+                <p class="text-center text-xs text-gray-400 mt-2">
+                    Page 1 sur 3
+                </p>
+
+
+                <!-- STOCK ALERT -->
+                <section id="alertes" class="mt-6 bg-orange-50 border border-orange-100 rounded-2xl p-4">
+
+                    <div class="flex items-start gap-3">
+
+                        <div class="bg-orange-100 rounded-xl p-3 text-xl">
+                            ⚠️
+                        </div>
+
+                        <div class="flex-1">
+
+                            <h3 class="font-bold text-orange-800">Alerte de stock</h3>
+
+                            <p class="text-sm text-orange-700 mt-1">
+                                Une plante nécessite votre attention.
+                            </p>
+
+                            <div class="bg-white rounded-xl p-3 mt-3 flex flex-col sm:flex-row justify-between gap-3">
+
+                                <div>
+                                    <p class="font-semibold text-gray-800">Romarin</p>
+                                    <p class="text-xs text-gray-500">
+                                        Stock actuel : 3 unités
+                                    </p>
+                                </div>
+
+                                <div class="text-sm text-orange-700 font-medium">
+                                    Minimum : 5 unités
+                                </div>
+
                             </div>
 
                         </div>
 
                     </div>
 
-                </div>
+                </section>
 
             </section>
+
+
+            <!-- ================= WEATHER ================= -->
+            <aside id="meteo" class="space-y-4">
+
+                <!-- WEATHER CARD -->
+                <section class="bg-white rounded-2xl border border-green-100 p-5">
+
+                    <div class="flex justify-between items-center mb-4">
+
+                        <div>
+                            <h2 class="font-bold text-forest text-lg">☀️ Météo</h2>
+                            <p class="text-xs text-gray-500 mt-1">Conditions de votre région</p>
+                        </div>
+
+                        <span class="text-2xl"></span>
+
+                    </div>
+
+                    <label for="ville" class="text-xs text-gray-500 block mb-2">
+                        Choisir une ville
+                    </label>
+
+                    <select id="ville"
+                        class="w-full border border-green-100 rounded-xl px-3 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf mb-5">
+
+                        <option value="Safi">Safi</option>
+                        <option value="Casablanca">Casablanca</option>
+                        <option value="Marrakech">Marrakech</option>
+                        <option value="Rabat">Rabat</option>
+                        <option value="Agadir">Agadir</option>
+                        <option value="Essaouira">Essaouira</option>
+                        <option value="Tanger">Tanger</option>
+                        <option value="Fès">Fès</option>
+                        <option value="Meknès">Meknès</option>
+                        <option value="Oujda">Oujda</option>
+                        <option value="Tétouan">Tétouan</option>
+                        <option value="El Jadida">El Jadida</option>
+                        <option value="Khouribga">Khouribga</option>
+                        <option value="Beni Mellal">Beni Mellal</option>
+                        <option value="Laâyoune">Laâyoune</option>
+                        <option value="Dakhla">Dakhla</option>
+                        <option value="Kénitra">Kénitra</option>
+                        <option value="Nador">Nador</option>
+                        <option value="Chefchaouen">Chefchaouen</option>
+                        <option value="Ifrane">Ifrane</option>
+
+                    </select>
+
+
+                    <!-- WEATHER DISPLAY -->
+                    <div class="bg-sage rounded-2xl p-4 text-center">
+
+                        <p class="text-sm text-forest font-medium">Safi</p>
+
+                        <div class="flex justify-center items-center gap-3 my-4">
+
+                            <span class="text-5xl">🌤️</span>
+
+                            <div>
+                                <p class="text-4xl font-bold text-forest">22°C</p>
+                                <p class="text-sm text-gray-600">Partiellement nuageux</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WEATHER DETAILS -->
+                    <div class="grid grid-cols-2 gap-3 mt-4">
+
+                        <div class="bg-cream rounded-xl p-3">
+                            <p class="text-xs text-gray-500">💨 Vent</p>
+                            <p class="font-semibold text-sm mt-1">12 km/h</p>
+                        </div>
+
+                        <div class="bg-cream rounded-xl p-3">
+                            <p class="text-xs text-gray-500">💧 Humidité</p>
+                            <p class="font-semibold text-sm mt-1">68%</p>
+                        </div>
+
+                        <div class="bg-cream rounded-xl p-3">
+                            <p class="text-xs text-gray-500">🌅 Lever</p>
+                            <p class="font-semibold text-sm mt-1">06:45</p>
+                        </div>
+
+                        <div class="bg-cream rounded-xl p-3">
+                            <p class="text-xs text-gray-500">🌇 Coucher</p>
+                            <p class="font-semibold text-sm mt-1">19:12</p>
+                        </div>
+
+                    </div>
+
+                    <p class="text-xs text-gray-400 text-center mt-4">
+                        Exemple météo statique
+                    </p>
+
+                </section>
+
+
+                <!-- GARDEN TIP -->
+                <section class="bg-lavender rounded-2xl p-5">
+
+                    <div class="flex gap-3 items-start">
+
+
+                        <div>
+                            <h3 class="font-bold text-forest">Le conseil du jardin</h3>
+
+                            <p class="text-sm text-gray-600 leading-relaxed mt-2">
+                                Pensez à vérifier l'humidité de la terre avant
+                                d'arroser. Chaque plante a ses propres besoins !
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+
+        <!-- ================= ADD PLANT FORM ================= -->
+        <section id="ajouter" class="bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6">
+
+            <div class="mb-5">
+
+                <h2 class="text-xl font-bold text-forest">+ Ajouter une plante</h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Complétez les informations de votre nouvelle plante.
+                </p>
+
+            </div>
+
+
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+                <!-- NAME -->
+                <div>
+
+                    <label for="nom" class="block text-sm font-medium mb-2">
+                        Nom de la plante *
+                    </label>
+
+                    <input type="text" id="nom" name="nom" placeholder="Ex : Basilic" required
+                        pattern="[A-Za-zÀ-ÿ\s'-]{2,50}" title="Le nom doit contenir entre 2 et 50 lettres."
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
+
+                </div>
+
+
+                <!-- SCIENTIFIC NAME -->
+                <div>
+
+                    <label for="nomScientifique" class="block text-sm font-medium mb-2">
+                        Nom scientifique
+                    </label>
+
+                    <input type="text" id="nomScientifique" name="nomScientifique" placeholder="Ex : Ocimum basilicum"
+                        pattern="[A-Za-zÀ-ÿ\s.-]{2,100}" title="Veuillez saisir un nom scientifique valide."
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
+
+                </div>
+
+
+                <!-- CATEGORY -->
+                <div>
+
+                    <label for="type" class="block text-sm font-medium mb-2">
+                        Catégorie *
+                    </label>
+
+                    <select id="type" name="type" required
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+                        <option value="">Choisir une catégorie</option>
+                        <option value="aromatique">Aromatique</option>
+                        <option value="interieur">Plante d'intérieur</option>
+                        <option value="ornementale">Ornementale</option>
+                        <option value="fruitier">Fruitier</option>
+                        <option value="exterieur">Plante d'extérieur</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- QUANTITY -->
+                <div>
+
+                    <label for="quantite" class="block text-sm font-medium mb-2">
+                        Quantité *
+                    </label>
+
+                    <input type="number" id="quantite" name="quantite" min="0" max="100000" step="1" required
+                        placeholder="Ex : 20"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
+
+                </div>
+
+
+                <!-- PRICE -->
+                <div>
+
+                    <label for="prix" class="block text-sm font-medium mb-2">
+                        Prix (DH) *
+                    </label>
+
+                    <input type="number" id="prix" name="prix" min="0" max="1000000" step="0.01" required
+                        placeholder="Ex : 25"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
+
+                </div>
+
+
+                <!-- EXPOSURE -->
+                <div>
+
+                    <label for="exposition" class="block text-sm font-medium mb-2">
+                        Exposition
+                    </label>
+
+                    <select id="exposition" name="exposition"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+                        <option value="">Choisir</option>
+                        <option value="soleil">Soleil</option>
+                        <option value="mi-ombre">Mi-ombre</option>
+                        <option value="ombre">Ombre</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- WATERING -->
+                <div>
+
+                    <label for="arrosage" class="block text-sm font-medium mb-2">
+                        Arrosage
+                    </label>
+
+                    <select id="arrosage" name="arrosage"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+                        <option value="">Choisir</option>
+                        <option value="faible">Faible</option>
+                        <option value="modere">Modéré</option>
+                        <option value="frequent">Fréquent</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- STOCK THRESHOLD -->
+                <div>
+
+                    <label for="seuil" class="block text-sm font-medium mb-2">
+                        Seuil d'alerte *
+                    </label>
+
+                    <input type="number" id="seuil" name="seuil" min="0" max="100000" step="1" required
+                        placeholder="Ex : 5"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="md:col-span-2 flex flex-col sm:flex-row gap-3 mt-2">
+
+                    <button type="submit"
+                        class="bg-forest text-white px-6 py-3 rounded-xl hover:bg-leaf transition font-medium">
+
+                        Ajouter la plante
+
+                    </button>
+
+
+
+                </div>
+
+            </form>
 
         </section>
 
-
-        <!-- ================= WEATHER ================= -->
-        <aside id="meteo" class="space-y-4">
-
-            <!-- WEATHER CARD -->
-            <section class="bg-white rounded-2xl border border-green-100 p-5">
-
-                <div class="flex justify-between items-center mb-4">
-
-                    <div>
-                        <h2 class="font-bold text-forest text-lg">☀️ Météo</h2>
-                        <p class="text-xs text-gray-500 mt-1">Conditions de votre région</p>
-                    </div>
-
-                    <span class="text-2xl">🌤️</span>
-
-                </div>
-
-                <label for="ville" class="text-xs text-gray-500 block mb-2">
-                    Choisir une ville
-                </label>
-
-                <select
-                    id="ville"
-                    class="w-full border border-green-100 rounded-xl px-3 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf mb-5">
-
-                    <option value="Safi">Safi</option>
-                    <option value="Casablanca">Casablanca</option>
-                    <option value="Marrakech">Marrakech</option>
-                    <option value="Rabat">Rabat</option>
-                    <option value="Agadir">Agadir</option>
-                    <option value="Essaouira">Essaouira</option>
-                    <option value="Tanger">Tanger</option>
-                    <option value="Fès">Fès</option>
-                    <option value="Meknès">Meknès</option>
-                    <option value="Oujda">Oujda</option>
-                    <option value="Tétouan">Tétouan</option>
-                    <option value="El Jadida">El Jadida</option>
-                    <option value="Khouribga">Khouribga</option>
-                    <option value="Beni Mellal">Beni Mellal</option>
-                    <option value="Laâyoune">Laâyoune</option>
-                    <option value="Dakhla">Dakhla</option>
-                    <option value="Kénitra">Kénitra</option>
-                    <option value="Nador">Nador</option>
-                    <option value="Chefchaouen">Chefchaouen</option>
-                    <option value="Ifrane">Ifrane</option>
-
-                </select>
+    </main>
 
 
-                <!-- WEATHER DISPLAY -->
-                <div class="bg-sage rounded-2xl p-4 text-center">
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-forest text-white mt-8">
 
-                    <p class="text-sm text-forest font-medium">Safi</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center">
 
-                    <div class="flex justify-center items-center gap-3 my-4">
+            <div class="flex justify-center items-center gap-2 mb-2">
+                <span class="text-xl">🌿</span>
+                <p class="font-bold text-lg">FloraDesk</p>
+            </div>
 
-                        <span class="text-5xl">🌤️</span>
+            <p class="text-sm text-green-100">
+                Une pépinière bien organisée, un jardin heureux.
+            </p>
 
-                        <div>
-                            <p class="text-4xl font-bold text-forest">22°C</p>
-                            <p class="text-sm text-gray-600">Partiellement nuageux</p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- WEATHER DETAILS -->
-                <div class="grid grid-cols-2 gap-3 mt-4">
-
-                    <div class="bg-cream rounded-xl p-3">
-                        <p class="text-xs text-gray-500">💨 Vent</p>
-                        <p class="font-semibold text-sm mt-1">12 km/h</p>
-                    </div>
-
-                    <div class="bg-cream rounded-xl p-3">
-                        <p class="text-xs text-gray-500">💧 Humidité</p>
-                        <p class="font-semibold text-sm mt-1">68%</p>
-                    </div>
-
-                    <div class="bg-cream rounded-xl p-3">
-                        <p class="text-xs text-gray-500">🌅 Lever</p>
-                        <p class="font-semibold text-sm mt-1">06:45</p>
-                    </div>
-
-                    <div class="bg-cream rounded-xl p-3">
-                        <p class="text-xs text-gray-500">🌇 Coucher</p>
-                        <p class="font-semibold text-sm mt-1">19:12</p>
-                    </div>
-
-                </div>
-
-                <p class="text-xs text-gray-400 text-center mt-4">
-                    Exemple météo statique
-                </p>
-
-            </section>
-
-
-            <!-- GARDEN TIP -->
-            <section class="bg-lavender rounded-2xl p-5">
-
-                <div class="flex gap-3 items-start">
-
-                    <span class="text-2xl">🌸</span>
-
-                    <div>
-                        <h3 class="font-bold text-forest">Le conseil du jardin</h3>
-
-                        <p class="text-sm text-gray-600 leading-relaxed mt-2">
-                            Pensez à vérifier l'humidité de la terre avant
-                            d'arroser. Chaque plante a ses propres besoins !
-                        </p>
-                    </div>
-
-                </div>
-
-            </section>
-
-        </aside>
-
-    </div>
-
-
-    <!-- ================= ADD PLANT FORM ================= -->
-    <section id="ajouter"
-             class="bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6">
-
-        <div class="mb-5">
-
-            <h2 class="text-xl font-bold text-forest">🌱 Ajouter une plante</h2>
-
-            <p class="text-sm text-gray-500 mt-1">
-                Complétez les informations de votre nouvelle plante.
+            <p class="text-xs text-green-200 mt-4">
+                © 2026 FloraDesk — Tous droits réservés.
             </p>
 
         </div>
 
-
-        <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-
-            <!-- NAME -->
-            <div>
-
-                <label for="nom" class="block text-sm font-medium mb-2">
-                    Nom de la plante *
-                </label>
-
-                <input
-                    type="text"
-                    id="nom"
-                    name="nom"
-                    placeholder="Ex : Basilic"
-                    required
-                    pattern="[A-Za-zÀ-ÿ\s'-]{2,50}"
-                    title="Le nom doit contenir entre 2 et 50 lettres."
-                    class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
-
-            </div>
-
-
-            <!-- SCIENTIFIC NAME -->
-            <div>
-
-                <label for="nomScientifique" class="block text-sm font-medium mb-2">
-                    Nom scientifique
-                </label>
-
-                <input
-                    type="text"
-                    id="nomScientifique"
-                    name="nomScientifique"
-                    placeholder="Ex : Ocimum basilicum"
-                    pattern="[A-Za-zÀ-ÿ\s.-]{2,100}"
-                    title="Veuillez saisir un nom scientifique valide."
-                    class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
-
-            </div>
-
-
-            <!-- CATEGORY -->
-            <div>
-
-                <label for="type" class="block text-sm font-medium mb-2">
-                    Catégorie *
-                </label>
-
-                <select
-                    id="type"
-                    name="type"
-                    required
-                    class="w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf">
-
-                    <option value="">Choisir une catégorie</option>
-                    <option value="aromatique">Aromatique</option>
-                    <option value="interieur">Plante d'intérieur</option>
-                    <option value="ornementale">Ornementale</option>
-                    <option value="fruitier">Fruitier</option>
-                    <option value="exterieur">Plante d'extérieur</option>
-
-                </select>
-
-            </div>
-
-
-            <!-- QUANTITY -->
-            <div>
-
-                <label for="quantite" class="block text-sm font-medium mb-2">
-                    Quantité *
-                </label>
-
-                <input
-                    type="number"
-                    id="quantite"
-                    name="quantite"
-                    min="0"
-                    max="100000"
-                    step="1"
-                    required
-                    placeholder="Ex : 20"
-                    class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
-
-            </div>
-
-
-            <!-- PRICE -->
-            <div>
-
-                <label for="prix" class="block text-sm font-medium mb-2">
-                    Prix (DH) *
-                </label>
-
-                <input
-                    type="number"
-                    id="prix"
-                    name="prix"
-                    min="0"
-                    max="1000000"
-                    step="0.01"
-                    required
-                    placeholder="Ex : 25"
-                    class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
-
-            </div>
-
-
-            <!-- EXPOSURE -->
-            <div>
-
-                <label for="exposition" class="block text-sm font-medium mb-2">
-                    Exposition
-                </label>
-
-                <select
-                    id="exposition"
-                    name="exposition"
-                    class="w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf">
-
-                    <option value="">Choisir</option>
-                    <option value="soleil">Soleil</option>
-                    <option value="mi-ombre">Mi-ombre</option>
-                    <option value="ombre">Ombre</option>
-
-                </select>
-
-            </div>
-
-
-            <!-- WATERING -->
-            <div>
-
-                <label for="arrosage" class="block text-sm font-medium mb-2">
-                    Arrosage
-                </label>
-
-                <select
-                    id="arrosage"
-                    name="arrosage"
-                    class="w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf">
-
-                    <option value="">Choisir</option>
-                    <option value="faible">Faible</option>
-                    <option value="modere">Modéré</option>
-                    <option value="frequent">Fréquent</option>
-
-                </select>
-
-            </div>
-
-
-            <!-- STOCK THRESHOLD -->
-            <div>
-
-                <label for="seuil" class="block text-sm font-medium mb-2">
-                    Seuil d'alerte *
-                </label>
-
-                <input
-                    type="number"
-                    id="seuil"
-                    name="seuil"
-                    min="0"
-                    max="100000"
-                    step="1"
-                    required
-                    placeholder="Ex : 5"
-                    class="w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
-
-            </div>
-
-
-            <!-- BUTTONS -->
-            <div class="md:col-span-2 flex flex-col sm:flex-row gap-3 mt-2">
-
-                <button
-                    type="submit"
-                    class="bg-forest text-white px-6 py-3 rounded-xl hover:bg-leaf transition font-medium">
-
-                    Ajouter la plante
-
-                </button>
-
-              
-
-            </div>
-
-        </form>
-
-    </section>
-
-</main>
-
-
-<!-- ================= FOOTER ================= -->
-<footer class="bg-forest text-white mt-8">
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center">
-
-        <div class="flex justify-center items-center gap-2 mb-2">
-            <span class="text-xl">🌿</span>
-            <p class="font-bold text-lg">FloraDesk</p>
-        </div>
-
-        <p class="text-sm text-green-100">
-            Une pépinière bien organisée, un jardin heureux.
-        </p>
-
-        <p class="text-xs text-green-200 mt-4">
-            © 2026 FloraDesk — Tous droits réservés.
-        </p>
-
-    </div>
-
-</footer>
-
+    </footer>
+    <script type="module" src="./src/main.js"></script>
 </body>
+
 </html>
-
-
-           
