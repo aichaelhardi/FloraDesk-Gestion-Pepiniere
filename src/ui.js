@@ -110,3 +110,58 @@ export async function afficherPlantes() {
         `;
     }
 }
+//validation du formulaire avec regex
+   const form = document.querySelector("#formPlante")
+   const  inputNom = document .getElementById("nom")
+   const inputScience = document.getElementById("nomScientifique")
+   const inputCategory = document.getElementById("type")
+   const inputQUantity = document.getElementById("quantite")
+   const inputPrice = document.getElementById("prix")
+   const   inputExposure = document.getElementById("exposition")
+   const   inputWatering = document.getElementById("arrosage")
+   const   inputStock = document.getElementById("seuil")
+   //validation des champs
+ const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/
+ const regexScience =/^[A-Za-zÀ-ÿ\s.-]{2,100}$/
+ const regexPrice =/^\d+(\.\d{1,2})?$/
+ const regexStock =/^\d+$/
+ const regexQuantity =/^\d+$/
+
+ 
+function validerFormulaire(){
+if(!regexNom.test (inputNom.value.trim())){
+  console.log("nom doit contenir entre 2 et 50 caractére");
+}
+if (inputScience.value.trim() !== "" && !regexScience.test(inputScience.value.trim())) {
+    console.log("Le nom scientifique doit contenir entre 2 et 100 caractères");
+}
+if(!regexPrice.test (inputPrice.value)){
+  console.log(" champ doit contenir un nombre positif avec deux décimales maximum");
+}
+if(!regexStock.test (inputStock.value)){
+  console.log("champ doit contenir un nombre entier positif.");
+}
+if(!regexQuantity.test (inputQUantity.value)){
+  console.log("champ doit contenir un nombre entier positif.");
+}
+
+if(inputCategory.value === ""){
+  console.log("veuillez choisir une categorie ");
+}
+if(Number(inputPrice.value) < 0){
+  console.log(" champ ne doit pas contenir un nombre négative");
+}
+if(Number(inputStock.value) < 0){
+  console.log(" champ ne doit pas contenir un nombre négative");
+}
+if(Number(inputQUantity.value) < 0){
+  console.log(" champ ne doit pas contenir un nombre négative");
+}
+}
+
+
+     
+
+
+
+
