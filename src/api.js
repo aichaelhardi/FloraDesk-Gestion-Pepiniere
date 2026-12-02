@@ -1,7 +1,7 @@
 
 export async function chargerPlantes() {
 
-    const url = '../plants.json';
+    const url = './plants.json';
 
     try {
         const response = await fetch(url);
