@@ -1,6 +1,7 @@
-// //validation du formulaire avec regex
 
+import { ajouterPlante } from "./api.js";
 
+// Récupération des plantes details
 const inputNom = document.getElementById("nom");
 const inputScience = document.getElementById("nomScientifique");
 const inputCategory = document.getElementById("type");
@@ -10,7 +11,17 @@ const inputExposure = document.getElementById("exposition");
 const inputWatering = document.getElementById("arrosage");
 const inputStock = document.getElementById("seuil");
 
-// Les Regex  
+// Récupération des éléments d'erreur
+const erreurNom = document.querySelector('[data-error-for="nom"]');
+const erreurScience = document.querySelector('[data-error-for="nomScientifique"]');
+const erreurCategory = document.querySelector('[data-error-for="type"]');
+const erreurQUantity = document.querySelector('[data-error-for="quantite"]');
+const erreurPrice = document.querySelector('[data-error-for="prix"]');
+const erreurExposure = document.querySelector('[data-error-for="exposition"]');
+const erreurWatering = document.querySelector('[data-error-for="arrosage"]');
+const erreurStock = document.querySelector('[data-error-for="seuil"]');
+
+// Les Regex
 const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
 const regexScience = /^[A-Za-zÀ-ÿ\s.-]{2,100}$/;
 const regexPrice = /^\d+(\.\d{1,2})?$/;
@@ -24,8 +35,12 @@ export function validerFormulaire() {
 
     // Nom
     if (!regexNom.test(inputNom.value.trim())) {
-        console.log("Nom invalide");
+        erreurNom.textContent = "Le nom doit contenir entre 2 et 50 caractères.";
+        erreurNom.classList.remove("hidden");
         valide = false;
+    } else {
+        erreurNom.textContent = "";
+        erreurNom.classList.add("hidden");
     }
 
     // Nom scientifique (facultatif)
@@ -33,61 +48,97 @@ export function validerFormulaire() {
         inputScience.value.trim() !== "" &&
         !regexScience.test(inputScience.value.trim())
     ) {
-        console.log("Nom scientifique invalide");
+        erreurScience.textContent = "Le nom scientifique est invalide.";
+        erreurScience.classList.remove("hidden");
         valide = false;
+    } else {
+        erreurScience.textContent = "";
+        erreurScience.classList.add("hidden");
     }
 
     // Catégorie
     if (inputCategory.value === "") {
-        console.log("Veuillez choisir une catégorie");
+        erreurCategory.textContent = "Veuillez choisir une catégorie.";
+        erreurCategory.classList.remove("hidden");
         valide = false;
+    } else {
+        erreurCategory.textContent = "";
+        erreurCategory.classList.add("hidden");
     }
 
     // Prix
     if (
-        !regexPrice.test(inputPrice.value) ||
-        Number(inputPrice.value) < 0
+        inputPrice.value.trim() === "" ||
+        !regexPrice.test(inputPrice.value.trim())
     ) {
-        console.log("Prix invalide");
+        erreurPrice.textContent = "Veuillez saisir un prix positif valide.";
+        erreurPrice.classList.remove("hidden");
         valide = false;
+    } else {
+        erreurPrice.textContent = "";
+        erreurPrice.classList.add("hidden");
     }
 
     // Quantité
     if (
-        !regexQuantity.test(inputQUantity.value) ||
-        Number(inputQUantity.value) < 0
+        inputQUantity.value.trim() === "" ||
+        !regexQuantity.test(inputQUantity.value.trim())
     ) {
-        console.log("Quantité invalide");
+        erreurQUantity.textContent = "La quantité doit être un nombre entier positif.";
+        erreurQUantity.classList.remove("hidden");
         valide = false;
+    } else {
+        erreurQUantity.textContent = "";
+        erreurQUantity.classList.add("hidden");
     }
 
     // Seuil de stock
     if (
-        !regexStock.test(inputStock.value) ||
-        Number(inputStock.value) < 0
+        inputStock.value.trim() === "" ||
+        !regexStock.test(inputStock.value.trim())
     ) {
-        console.log("Seuil invalide");
+        erreurStock.textContent = "Le seuil doit être un nombre entier positif.";
+        erreurStock.classList.remove("hidden");
         valide = false;
+    } else {
+        erreurStock.textContent = "";
+        erreurStock.classList.add("hidden");
     }
 
-    // Exposition et arrosage
-    if (inputExposure.value === "" || inputWatering.value === "") {
-        console.log("Veuillez remplir tous les champs");
+    // Exposition
+    if (inputExposure.value === "") {
+        erreurExposure.textContent = "Veuillez choisir une exposition.";
+        erreurExposure.classList.remove("hidden");
         valide = false;
+    } else {
+        erreurExposure.textContent = "";
+        erreurExposure.classList.add("hidden");
     }
 
-   
-if(valide){
+    // Arrosage
+    if (inputWatering.value === "") {
+        erreurWatering.textContent = "Veuillez choisir un arrosage.";
+        erreurWatering.classList.remove("hidden");
+        valide = false;
+    } else {
+        erreurWatering.textContent = "";
+        erreurWatering.classList.add("hidden");
+    }
+
+    // Si le formulaire est valide, retourner l'objet
+    if (valide) {
         return {
-id: "plt-"+Date.now().toString(),
-name: inputNom.value.trim(),
-scientificName: inputScience.value.trim(),
-category: inputCategory.value .trim() ,
-exposition: inputExposure.value  ,
-watering: inputWatering.value  ,
-quantity: inputQUantity.value ,
-price: inputPrice.value ,
-image: "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80",
-        }
-    } return null
+            id: "plt-" + Date.now().toString(),
+            name: inputNom.value.trim(),
+            scientificName: inputScience.value.trim(),
+            category: inputCategory.value,
+            exposition: inputExposure.value,
+            watering: inputWatering.value,
+            quantity: Number(inputQUantity.value),
+            price: Number(inputPrice.value),
+            image: "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
+        };
+    }
+
+    return null;
 }
