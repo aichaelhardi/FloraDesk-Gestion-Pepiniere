@@ -1,7 +1,5 @@
-
+  const url = './plants.json';
 export async function chargerPlantes() {
-
-    const url = './plants.json';
 
     try {
         const response = await fetch(url);
@@ -19,3 +17,27 @@ export async function chargerPlantes() {
         throw error;
     }
 }
+ 
+// Récupérer les plantes
+export async function fetchPlantes(url) {
+
+    const response = await fetch();
+
+    if (!response.ok) {
+        throw new Error("Erreur de chargement");
+    }
+
+    return await response.json();
+}
+
+// Ajouter une plante
+export async function ajouterPlante(plante) {
+  const response = await fetch();
+
+    if (!response.ok) {
+        throw new Error("Erreur de chargement");
+    }
+
+    return await response.json();
+}
+ 
