@@ -39,10 +39,15 @@ afficherPlantes(plantes);
  });
 
 const searchInput = document.querySelector("#recherche");
-searchInput.addEventListener("input" ,(e)=>{
-const valeur = e.target.value.toLowerCase().trim();
-   
+searchInput.addEventListener("input" , (e) => {
+
+  const valeur = e.target.value.toLowerCase().trim();
+   //filtrer les plantes
+   const result =plantes.filter(plante => 
+    plante.name.toLowerCase().includes(valeur)
+   ); 
+   //afficher resultat
+afficherPlantes(result);
 
 });
-// filtrer les 
-afficherPlantes(result);
+ 

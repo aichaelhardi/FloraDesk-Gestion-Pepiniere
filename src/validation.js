@@ -141,11 +141,3 @@ export function validerFormulaire() {
 
     return null;
 }
-// // Recherche d'une plante
-
-// const searchInput = document.querySelector("#recherche");
-// const valeur = searchInput.value.trim().toLowerCase();
-// const result = plantes.filter(plante => 
-//    plante.nom.toLowerCase().includes(valeur)
-// );
-//  afficherPlantes(result);
