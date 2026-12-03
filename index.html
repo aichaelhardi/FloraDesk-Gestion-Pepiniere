@@ -350,250 +350,191 @@
         </div>
 
 
-        
-<!-- ================= ADD PLANT FORM ================= -->
-<section id="ajouter" class="bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6">
 
-    <!-- FORM HEADER -->
-    <div class="mb-5">
-        <h2 class="text-xl font-bold text-forest">
-            + Ajouter une plante
-        </h2>
+        <!-- ================= ADD PLANT FORM ================= -->
+        <section id="ajouter" class="bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6">
 
-        <p class="text-sm text-gray-500 mt-1">
-            Complétez les informations de votre nouvelle plante.
-        </p>
-    </div>
+            <!-- FORM HEADER -->
+            <div class="mb-5">
+                <h2 class="text-xl font-bold text-forest">
+                    + Ajouter une plante
+                </h2>
 
-    <!-- PLANT FORM -->
-    <form id="formPlante"
-          class="grid grid-cols-1 md:grid-cols-2 gap-4"
-          novalidate>
-
-        <!-- NAME -->
-        <div class="form-group">
-            <label for="nom" class="block text-sm font-medium mb-2">
-                Nom de la plante *
-            </label>
-
-            <input
-                type="text"
-                id="nom"
-                name="nom"
-                class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
-                placeholder="Ex : Basilic"
-                autocomplete="off"
-                data-field="nom"
-                required
-            >
-
-            <small class="form-error text-red-600 text-xs hidden"
-                   data-error-for="nom"
-                   aria-live="polite"></small>
-        </div>
-
-        <!-- SCIENTIFIC NAME -->
-        <div class="form-group">
-            <label for="nomScientifique" class="block text-sm font-medium mb-2">
-                Nom scientifique
-            </label>
-
-            <input
-                type="text"
-                id="nomScientifique"
-                name="nomScientifique"
-                class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
-                placeholder="Ex : Ocimum basilicum"
-                data-field="nomScientifique"
-            >
-
-            <small class="form-error text-red-600 text-xs hidden"
-                   data-error-for="nomScientifique"
-                   aria-live="polite"></small>
-        </div>
-
-        <!-- CATEGORY -->
-        <div class="form-group">
-            <label for="type" class="block text-sm font-medium mb-2">
-                Catégorie *
-            </label>
-
-            <select
-                id="type"
-                name="type"
-                class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
-                data-field="type"
-                required
-            >
-                <option value="">Choisir une catégorie</option>
-                <option value="aromatique">Aromatique</option>
-                <option value="interieur">Plante d'intérieur</option>
-                <option value="ornementale">Ornementale</option>
-                <option value="fruitier">Fruitier</option>
-                <option value="exterieur">Plante d'extérieur</option>
-            </select>
-
-            <small class="form-error text-red-600 text-xs hidden"
-                   data-error-for="type"
-                   aria-live="polite"></small>
-        </div>
-
-        <!-- QUANTITY -->
-        <div class="form-group">
-            <label for="quantite" class="block text-sm font-medium mb-2">
-                Quantité *
-            </label>
-
-            <input
-                type="number"
-                id="quantite"
-                name="quantite"
-                min="0"
-                step="1"
-                required
-                placeholder="Ex : 20"
-                class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
-                data-field="quantite"
-            >
-
-            <small class="form-error text-red-600 text-xs hidden"
-                   data-error-for="quantite"
-                   aria-live="polite"></small>
-        </div>
-
-        <!-- PRICE -->
-        <div class="form-group">
-            <label for="prix" class="block text-sm font-medium mb-2">
-                Prix (DH) *
-            </label>
-
-            <input
-                type="number"
-                id="prix"
-                name="prix"
-                min="0"
-                step="0.01"
-                required
-                placeholder="Ex : 25.50"
-                class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
-                data-field="prix"
-            >
-
-            <small class="form-error text-red-600 text-xs hidden"
-                   data-error-for="prix"
-                   aria-live="polite"></small>
-        </div>
-
-        <!-- EXPOSURE -->
-        <div class="form-group">
-            <label for="exposition" class="block text-sm font-medium mb-2">
-                Exposition
-            </label>
-
-            <select
-                id="exposition"
-                name="exposition"
-                class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
-                data-field="exposition"
-            >
-                <option value="">Choisir</option>
-                <option value="soleil">Soleil</option>
-                <option value="mi-ombre">Mi-ombre</option>
-                <option value="ombre">Ombre</option>
-            </select>
-
-            <small class="form-error text-red-600 text-xs hidden"
-                   data-error-for="exposition"
-                   aria-live="polite"></small>
-        </div>
-
-        <!-- WATERING -->
-        <div class="form-group">
-            <label for="arrosage" class="block text-sm font-medium mb-2">
-                Arrosage
-            </label>
-
-            <select
-                id="arrosage"
-                name="arrosage"
-                class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
-                data-field="arrosage"
-            >
-                <option value="">Choisir</option>
-                <option value="faible">Faible</option>
-                <option value="modere">Modéré</option>
-                <option value="frequent">Fréquent</option>
-            </select>
-
-            <small class="form-error text-red-600 text-xs hidden"
-                   data-error-for="arrosage"
-                   aria-live="polite"></small>
-        </div>
-
-        <!-- STOCK  -->
-        <div class="form-group">
-            <label for="seuil" class="block text-sm font-medium mb-2">
-                Seuil d'alerte *
-            </label>
-
-            <input
-                type="number"
-                id="seuil"
-                name="seuil"
-                min="0"
-                step="1"
-                required
-                placeholder="Ex : 5"
-                class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
-                data-field="seuil"
-            >
-
-            <small class="form-error text-red-600 text-xs hidden"
-                   data-error-for="seuil"
-                   aria-live="polite"></small>
-        </div>
-
-        <!-- FORM ACTIONS -->
-        <div class="md:col-span-2 flex flex-col sm:flex-row gap-3 mt-2">
-
-            <button
-                type="submit"
-                id="btnAjouter"
-                class="bg-forest text-white px-6 py-3 rounded-xl hover:bg-leaf transition font-medium"
-            >
-                + Ajouter la plante
-            </button>
-
-           
-        </div>
-
-    </form>
-</section>
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="bg-forest text-white mt-8">
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center">
-
-            <div class="flex justify-center items-center gap-2 mb-2">
-                <span class="text-xl">🌿</span>
-                <p class="font-bold text-lg">FloraDesk</p>
+                <p class="text-sm text-gray-500 mt-1">
+                    Complétez les informations de votre nouvelle plante.
+                </p>
             </div>
 
-            <p class="text-sm text-green-100">
-                Une pépinière bien organisée, un jardin heureux.
-            </p>
+            <!-- PLANT FORM -->
+            <form id="formPlante" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate>
 
-            <p class="text-xs text-green-200 mt-4">
-                © 2026 FloraDesk — Tous droits réservés.
-            </p>
+                <!-- NAME -->
+                <div class="form-group">
+                    <label for="nom" class="block text-sm font-medium mb-2">
+                        Nom de la plante *
+                    </label>
 
-        </div>
+                    <input type="text" id="nom" name="nom"
+                        class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
+                        placeholder="Ex : Basilic" autocomplete="off" data-field="nom" required>
 
-    </footer>
-    
-    <script type="module" src="./src/main.js"></script>
- 
+                    <small class="form-error text-red-600 text-xs hidden" data-error-for="nom"
+                        aria-live="polite"></small>
+                </div>
+
+                <!-- SCIENTIFIC NAME -->
+                <div class="form-group">
+                    <label for="nomScientifique" class="block text-sm font-medium mb-2">
+                        Nom scientifique
+                    </label>
+
+                    <input type="text" id="nomScientifique" name="nomScientifique"
+                        class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
+                        placeholder="Ex : Ocimum basilicum" data-field="nomScientifique">
+
+                    <small class="form-error text-red-600 text-xs hidden" data-error-for="nomScientifique"
+                        aria-live="polite"></small>
+                </div>
+
+                <!-- CATEGORY -->
+                <div class="form-group">
+                    <label for="type" class="block text-sm font-medium mb-2">
+                        Catégorie *
+                    </label>
+
+                    <select id="type" name="type"
+                        class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
+                        data-field="type" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="aromatique">Aromatique</option>
+                        <option value="interieur">Plante d'intérieur</option>
+                        <option value="ornementale">Ornementale</option>
+                        <option value="fruitier">Fruitier</option>
+                        <option value="exterieur">Plante d'extérieur</option>
+                    </select>
+
+                    <small class="form-error text-red-600 text-xs hidden" data-error-for="type"
+                        aria-live="polite"></small>
+                </div>
+
+                <!-- QUANTITY -->
+                <div class="form-group">
+                    <label for="quantite" class="block text-sm font-medium mb-2">
+                        Quantité *
+                    </label>
+
+                    <input type="number" id="quantite" name="quantite" min="0" step="1" required placeholder="Ex : 20"
+                        class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
+                        data-field="quantite">
+
+                    <small class="form-error text-red-600 text-xs hidden" data-error-for="quantite"
+                        aria-live="polite"></small>
+                </div>
+
+                <!-- PRICE -->
+                <div class="form-group">
+                    <label for="prix" class="block text-sm font-medium mb-2">
+                        Prix (DH) *
+                    </label>
+
+                    <input type="number" id="prix" name="prix" min="0" step="0.01" required placeholder="Ex : 25.50"
+                        class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
+                        data-field="prix">
+
+                    <small class="form-error text-red-600 text-xs hidden" data-error-for="prix"
+                        aria-live="polite"></small>
+                </div>
+
+                <!-- EXPOSURE -->
+                <div class="form-group">
+                    <label for="exposition" class="block text-sm font-medium mb-2">
+                        Exposition
+                    </label>
+
+                    <select id="exposition" name="exposition"
+                        class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
+                        data-field="exposition">
+                        <option value="">Choisir</option>
+                        <option value="soleil">Soleil</option>
+                        <option value="mi-ombre">Mi-ombre</option>
+                        <option value="ombre">Ombre</option>
+                    </select>
+
+                    <small class="form-error text-red-600 text-xs hidden" data-error-for="exposition"
+                        aria-live="polite"></small>
+                </div>
+
+                <!-- WATERING -->
+                <div class="form-group">
+                    <label for="arrosage" class="block text-sm font-medium mb-2">
+                        Arrosage
+                    </label>
+
+                    <select id="arrosage" name="arrosage"
+                        class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
+                        data-field="arrosage">
+                        <option value="">Choisir</option>
+                        <option value="faible">Faible</option>
+                        <option value="modere">Modéré</option>
+                        <option value="frequent">Fréquent</option>
+                    </select>
+
+                    <small class="form-error text-red-600 text-xs hidden" data-error-for="arrosage"
+                        aria-live="polite"></small>
+                </div>
+
+                <!-- STOCK  -->
+                <div class="form-group">
+                    <label for="seuil" class="block text-sm font-medium mb-2">
+                        Seuil d'alerte *
+                    </label>
+
+                    <input type="number" id="seuil" name="seuil" min="0" step="1" required placeholder="Ex : 5"
+                        class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
+                        data-field="seuil">
+
+                    <small class="form-error text-red-600 text-xs hidden" data-error-for="seuil"
+                        aria-live="polite"></small>
+                </div>
+
+                <!-- FORM ACTIONS -->
+                <div class="md:col-span-2 flex flex-col sm:flex-row gap-3 mt-2">
+
+                    <button type="submit" id="btnAjouter"
+                        class="bg-forest text-white px-6 py-3 rounded-xl hover:bg-leaf transition font-medium">
+                        + Ajouter la plante
+                    </button>
+
+
+                </div>
+
+            </form>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="bg-forest text-white mt-8">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center">
+
+                <div class="flex justify-center items-center gap-2 mb-2">
+                    <span class="text-xl">🌿</span>
+                    <p class="font-bold text-lg">FloraDesk</p>
+                </div>
+
+                <p class="text-sm text-green-100">
+                    Une pépinière bien organisée, un jardin heureux.
+                </p>
+
+                <p class="text-xs text-green-200 mt-4">
+                    © 2026 FloraDesk — Tous droits réservés.
+                </p>
+
+            </div>
+
+        </footer>
+
+        <script type="module" src="./src/main.js"></script>
+
 </body>
 
 </html>

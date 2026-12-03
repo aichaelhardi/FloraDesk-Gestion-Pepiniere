@@ -21,7 +21,7 @@ export const plantes = await chargerPlantes();
 //             </p>
 //         `;
 //     }
-afficherPlantes();
+afficherPlantes(plantes);
 
  form.addEventListener("submit" , async(e) =>{
     e.preventDefault()
@@ -31,10 +31,18 @@ afficherPlantes();
     }
     else if (obj){
         plantes.push(obj)
-        afficherPlantes()
-        console.log(plantes)
+        afficherPlantes(plantes)
+       
     }
     alert(" plante is created with succés");
     form.reset()
  });
 
+const searchInput = document.querySelector("#recherche");
+searchInput.addEventListener("input" ,(e)=>{
+const valeur = e.target.value.toLowerCase().trim();
+   
+
+});
+// filtrer les 
+afficherPlantes(result);

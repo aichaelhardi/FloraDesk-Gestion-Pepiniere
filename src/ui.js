@@ -1,5 +1,5 @@
-import { plantes } from "./main.js";
-export async function afficherPlantes() {
+
+export async function afficherPlantes(result) {
 
     const container = document.querySelector("#plants-container");
 
@@ -7,19 +7,22 @@ export async function afficherPlantes() {
         container.innerHTML = "";
 
         // Vérifier si les plantes existent
-        if (plantes.length === 0) {
+        if (result.length === 0) {
 
             container.innerHTML = `
                 <p>Aucune plante disponible.</p>
             `;
-
+      
         } else {
 
             // Parcourir les plantes
-            plantes.forEach(plante => {
+            result.forEach(plante => {
 
                 // Créer une carte
                 const card = document.createElement("article");
+                card.dataset.id = plante.id;
+                `<button data-action="edit">Modifier</button>
+                <button data-action="delete">Supprimer</button>`;
 
                 card.className = "bg-white border border-green-100 rounded-2xl p-4";
 
@@ -41,6 +44,9 @@ export async function afficherPlantes() {
                     >
 
                     <h3 class="font-bold text-lg text-forest mt-3">
+                        ${plante.id}
+                    </h3>
+                      <h3 class="font-bold text-lg text-forest mt-3">
                         ${plante.name}
                     </h3>
 

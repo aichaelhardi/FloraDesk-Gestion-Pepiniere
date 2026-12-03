@@ -1,5 +1,7 @@
 
 import { ajouterPlante } from "./api.js";
+import { plantes } from "./main.js";
+import { afficherPlantes } from "./ui.js";
 
 // Récupération des plantes details
 const inputNom = document.getElementById("nom");
@@ -44,10 +46,7 @@ export function validerFormulaire() {
     }
 
     // Nom scientifique (facultatif)
-    if (
-        inputScience.value.trim() !== "" &&
-        !regexScience.test(inputScience.value.trim())
-    ) {
+    if (inputScience.value.trim() !== "" && !regexScience.test(inputScience.value.trim())){
         erreurScience.textContent = "Le nom scientifique est invalide.";
         erreurScience.classList.remove("hidden");
         valide = false;
@@ -128,7 +127,7 @@ export function validerFormulaire() {
     // Si le formulaire est valide, retourner l'objet
     if (valide) {
         return {
-            id: "plt-" + Date.now().toString(),
+            id: "plt-" + (plantes.length + 1),
             name: inputNom.value.trim(),
             scientificName: inputScience.value.trim(),
             category: inputCategory.value,
@@ -142,3 +141,11 @@ export function validerFormulaire() {
 
     return null;
 }
+// // Recherche d'une plante
+
+// const searchInput = document.querySelector("#recherche");
+// const valeur = searchInput.value.trim().toLowerCase();
+// const result = plantes.filter(plante => 
+//    plante.nom.toLowerCase().includes(valeur)
+// );
+//  afficherPlantes(result);
