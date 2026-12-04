@@ -1,43 +1,67 @@
-  const url = './plants.json';
+const url = "http://localhost:3000/plants";
+
+// Récupérer les plantes (GET)
 export async function chargerPlantes() {
 
     try {
         const response = await fetch(url);
 
         if (!response.ok) {
-            throw new Error(`Response status: ${response.status}`);
+            throw new Error("Erreur de chargement");
         }
 
         const data = await response.json();
 
-        return data.plants;
+        return data;
 
     } catch (error) {
         console.log(error);
         throw error;
     }
 }
- 
-// Récupérer les plantes
-export async function fetchPlantes(url) {
 
-    const response = await fetch();
 
-    if (!response.ok) {
-        throw new Error("Erreur de chargement");
-    }
-
-    return await response.json();
-}
-
-// Ajouter une plante
+// Ajouter une plante (POST)
 export async function ajouterPlante(plante) {
-  const response = await fetch();
 
-    if (!response.ok) {
-        throw new Error("Erreur de chargement");
+    try {
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(plante)
+        });
+
+        if (!response.ok) {
+            throw new Error("Erreur lors de l'ajout");
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        console.log(error);
+        throw error;
     }
-
-    return await response.json();
 }
- 
+
+
+// Supprimer une plante (DELETE)
+export async function supprimerPlantes(id) {
+
+    try {
+        const response = await fetch(`${url}/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Erreur lors de la suppression");
+        }
+
+        return true;
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}

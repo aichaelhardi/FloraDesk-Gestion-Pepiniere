@@ -21,8 +21,7 @@ export async function afficherPlantes(result) {
                 // Créer une carte
                 const card = document.createElement("article");
                 card.dataset.id = plante.id;
-                `<button data-action="edit">Modifier</button>
-                <button data-action="delete">Supprimer</button>`;
+              
 
                 card.className = "bg-white border border-green-100 rounded-2xl p-4";
 
@@ -80,13 +79,18 @@ export async function afficherPlantes(result) {
 
                     <div class="flex gap-2 mt-4">
 
-                        <button class="flex-1 border border-green-100 text-forest py-2 rounded-lg">
+                        <button 
+                        class=" btn-edit flex-1 border border-green-100 text-forest py-2 rounded-lg"
+                        data-id ="${plante.id}">
                             Modifier
                         </button>
 
-                        <button class="flex-1 border border-red-100 text-red-500 py-2 rounded-lg">
+                         <button 
+                        class=" btn-delete flex-1 border border-green-100 text-forest py-2 rounded-lg"
+                        data-id ="${plante.id}">
                             Supprimer
                         </button>
+
 
                     </div>
                 `;

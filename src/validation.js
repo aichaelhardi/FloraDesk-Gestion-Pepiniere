@@ -1,7 +1,4 @@
 
-import { ajouterPlante } from "./api.js";
-import { plantes } from "./main.js";
-import { afficherPlantes } from "./ui.js";
 
 // Récupération des plantes details
 const inputNom = document.getElementById("nom");
@@ -127,7 +124,6 @@ export function validerFormulaire() {
     // Si le formulaire est valide, retourner l'objet
     if (valide) {
         return {
-            id: "plt-" + (plantes.length + 1),
             name: inputNom.value.trim(),
             scientificName: inputScience.value.trim(),
             category: inputCategory.value,
