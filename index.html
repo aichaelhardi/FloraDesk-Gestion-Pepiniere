@@ -72,6 +72,72 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
 
+        <!-- ================= DASHBOARD / KPIs ================= -->
+        <section id="dashboard" class="mb-6">
+
+            <div class="mb-4">
+                <h2 class="text-xl font-bold text-forest">
+                    📊 Tableau de bord
+                </h2>
+                <p class="text-sm text-gray-500 mt-1">
+                    Vue globale de votre pépinière.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                <!-- KPI 1 : REFERENCES -->
+                <div class="bg-white border border-green-100 rounded-2xl p-5">
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">Total des références</p>
+
+                    </div>
+
+                    <p id="totalReferences" class="text-3xl font-bold text-forest mt-3">
+                        0
+                    </p>
+
+                    <p class="text-xs text-gray-400 mt-1">
+                        Plantes différentes
+                    </p>
+                </div>
+
+                <!-- KPI 2 : STOCK TOTAL -->
+                <div class="bg-white border border-green-100 rounded-2xl p-5">
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">Quantité totale</p>
+
+                    </div>
+
+                    <p id="totalStock" class="text-3xl font-bold text-forest mt-3">
+                        0
+                    </p>
+
+                    <p class="text-xs text-gray-400 mt-1">
+                        Unités en stock
+                    </p>
+                </div>
+
+                <!-- KPI 3 : VALEUR FINANCIERE -->
+                <div class="bg-white border border-green-100 rounded-2xl p-5">
+                    <div class="flex justify-between items-center">
+                        <p class="text-sm text-gray-500">Valeur financière</p>
+
+                    </div>
+
+                    <p id="totalValeur" class="text-3xl font-bold text-forest mt-3">
+                        0 DH
+                    </p>
+
+                    <p class="text-xs text-gray-400 mt-1">
+                        Valeur totale de l'inventaire
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
 
             <!-- ================= INVENTAIRE ================= -->
@@ -236,7 +302,7 @@
                     <div class="flex justify-between items-center mb-4">
 
                         <div>
-                            <h2 class="font-bold text-forest text-lg">☀️ Météo</h2>
+                            <h2 class="font-bold text-forest text-lg">Météo</h2>
                             <p class="text-xs text-gray-500 mt-1">Conditions de votre région</p>
                         </div>
 
@@ -308,12 +374,12 @@
                         </div>
 
                         <div class="bg-cream rounded-xl p-3">
-                            <p class="text-xs text-gray-500">🌅 Lever</p>
+                            <p class="text-xs text-gray-500"> Lever</p>
                             <p class="font-semibold text-sm mt-1">06:45</p>
                         </div>
 
                         <div class="bg-cream rounded-xl p-3">
-                            <p class="text-xs text-gray-500">🌇 Coucher</p>
+                            <p class="text-xs text-gray-500"> Coucher</p>
                             <p class="font-semibold text-sm mt-1">19:12</p>
                         </div>
 
@@ -385,7 +451,7 @@
                 <!-- SCIENTIFIC NAME -->
                 <div class="form-group">
                     <label for="nomScientifique" class="block text-sm font-medium mb-2">
-                        Nom scientifique
+                        Nom scientifique(facultatif)
                     </label>
 
                     <input type="text" id="nomScientifique" name="nomScientifique"
