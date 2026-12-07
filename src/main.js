@@ -344,3 +344,34 @@ triPrix2.addEventListener("change", (e) => {
     }
 });
 
+///tri par Stock croissant
+const triStock = document.querySelector("#tri")
+
+triStock.addEventListener("change", (e) => {
+
+    const valeur = e.target.value;
+
+    if (valeur === "quantite-asc") {
+
+
+        const triStock = plantes.sort((a, b) => a.quantity-b.quantity )
+        console.log(triStock)
+        afficherPlantes(triStock);
+    }
+});
+
+///tri par Stock décroissant
+const triStock2 = document.querySelector("#tri")
+
+triStock2.addEventListener("change", (e) => {
+
+    const valeur = e.target.value;
+
+    if (valeur === "quantite-desc") {
+
+
+        const triStock2 = plantes.sort((a, b) => b.quantity-a.quantity )
+        console.log(triStock2)
+        afficherPlantes(triStock2);
+    }
+});
