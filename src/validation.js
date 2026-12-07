@@ -1,6 +1,5 @@
 
-
-// Récupération des plantes details
+// Récupération des champs du formulaire d'ajout
 const inputNom = document.getElementById("nom");
 const inputScience = document.getElementById("nomScientifique");
 const inputCategory = document.getElementById("type");
@@ -9,7 +8,7 @@ const inputPrice = document.getElementById("prix");
 const inputExposure = document.getElementById("exposition");
 const inputWatering = document.getElementById("arrosage");
 const inputStock = document.getElementById("seuil");
-const inputImage = document.querySelector("#image");
+const inputImage = document.getElementById("image");
 
 // Récupération des éléments d'erreur
 const erreurNom = document.querySelector('[data-error-for="nom"]');
@@ -28,7 +27,8 @@ const regexPrice = /^\d+(\.\d{1,2})?$/;
 const regexStock = /^\d+$/;
 const regexQuantity = /^\d+$/;
 const regexImage = /^https?:\/\/.+/i;
-// Validation
+
+// Validation du formulaire
 export function validerFormulaire() {
 
     let valide = true;
@@ -44,7 +44,10 @@ export function validerFormulaire() {
     }
 
     // Nom scientifique (facultatif)
-    if (inputScience.value.trim() !== "" && !regexScience.test(inputScience.value.trim())){
+    if (
+        inputScience.value.trim() !== "" &&
+        !regexScience.test(inputScience.value.trim())
+    ) {
         erreurScience.textContent = "Le nom scientifique est invalide.";
         erreurScience.classList.remove("hidden");
         valide = false;
@@ -121,12 +124,17 @@ export function validerFormulaire() {
         erreurWatering.textContent = "";
         erreurWatering.classList.add("hidden");
     }
-    if (!regexImage.test(inputImage.value.trim())) {
-    console.log("URL de l'image invalide");
-    return null;
-}
 
-    // Si le formulaire est valide, retourner l'objet
+    // Image (facultative)
+    if (
+        inputImage.value.trim() !== "" &&
+        !regexImage.test(inputImage.value.trim())
+    ) {
+        console.log("URL de l'image invalide");
+        valide = false;
+    }
+
+    // Si le formulaire est valide
     if (valide) {
         return {
             name: inputNom.value.trim(),
@@ -136,6 +144,7 @@ export function validerFormulaire() {
             watering: inputWatering.value,
             quantity: Number(inputQUantity.value),
             price: Number(inputPrice.value),
+            seuil: Number(inputStock.value),
             image: inputImage.value.trim()
         };
     }

@@ -18,10 +18,14 @@ afficherPlantes(plantes);
 
 
 // Ajouter ou modifier une plante
+
+
+// Ajouter une plante
 form.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
+    // Valider le formulaire
     const obj = validerFormulaire();
 
     if (obj === null) {
@@ -30,41 +34,31 @@ form.addEventListener("submit", async (e) => {
 
     try {
 
-        if (idModifier !== null) {
+        // Ajouter la plante dans l'API
+        await ajouterPlante(obj);
 
-            const confirmation = confirm(
-                "Voulez-vous vraiment modifier cette plante ?"
-            );
+        alert("Plante ajoutée avec succès !");
 
-            if (!confirmation) return;
-
-            await modifierPlantes(idModifier, obj);
-
-            alert("Plante modifiée avec succès");
-
-            idModifier = null;
-
-        } else {
-
-            await ajouterPlante(obj);
-
-            alert("Plante ajoutée avec succès");
-        }
-
+        // Récupérer les nouvelles plantes
         const nouvellesPlantes = await chargerPlantes();
 
+        // Actualiser le tableau
         plantes.splice(0, plantes.length, ...nouvellesPlantes);
 
+        // Actualiser les cartes
         afficherPlantes(plantes);
 
+        // Vider le formulaire
         form.reset();
 
     } catch (error) {
+
         console.log(error);
+        alert("Erreur lors de l'ajout de la plante");
+
     }
 
 });
-
 
 // Recherche des plantes
 const searchInput = document.querySelector("#recherche");
