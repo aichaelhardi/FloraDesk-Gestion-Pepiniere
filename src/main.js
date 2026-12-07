@@ -229,7 +229,7 @@ document.querySelector("#btnAnnuler").addEventListener("click", () => {
 
 
 const qTotal = plantes.reduce((acc, plante) =>
-    acc + plante.quantity,0
+    acc + plante.quantity, 0
 );
 console.log(qTotal)
 
@@ -272,4 +272,75 @@ console.log(totalFinanciere);
 const result = document.querySelector("#totalValeur");
 result.textContent = totalFinanciere + " DH";
 
+// tri par Nom : A → Z
+
+const triAsc = document.querySelector("#tri")
+triAsc.addEventListener("change", (e) => {
+
+    const valeur = e.target.value;
+
+    if (valeur === "nom-asc") {
+
+
+        const re = plantes.sort((a, b) => a.name.localeCompare(b.name, 'fr'))
+        console.log(re)
+        afficherPlantes(re);
+
+
+
+    }
+
+});
+
+
+
+// tri par Nom : Z → A
+
+const triDesc = document.querySelector("#tri")
+triDesc.addEventListener("change", (e) => {
+
+    const valeur = e.target.value;
+
+    if (valeur === "nom-desc") {
+
+
+        const re2 = plantes.sort((a, b) => b.name.localeCompare(a.name, 'fr'))
+        console.log(re2)
+        afficherPlantes(re2);
+    }
+});
+
+//tri par Prix : croissant 
+
+const triPrix = document.querySelector("#tri")
+
+triPrix.addEventListener("change", (e) => {
+
+    const valeur = e.target.value;
+
+    if (valeur === "prix-asc") {
+
+
+        const triPrix = plantes.sort((a, b) => a.price -b.price )
+        console.log(triPrix)
+        afficherPlantes(triPrix);
+    }
+});
+
+//tri par Prix : décroissant 
+
+const triPrix2 = document.querySelector("#tri")
+
+triPrix2.addEventListener("change", (e) => {
+
+    const valeur = e.target.value;
+
+    if (valeur === "prix-desc") {
+
+
+        const triPrix2 = plantes.sort((a, b) => b.price -a.price )
+        console.log(triPrix2)
+        afficherPlantes(triPrix2);
+    }
+});
 

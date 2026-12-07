@@ -12,6 +12,18 @@
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
     },
     {
+      "name": "Menthe Poivrée",
+      "scientificName": "Mentha piperita",
+      "category": "interieur",
+      "quantity": 7,
+      "price": 30,
+      "exposition": "soleil",
+      "watering": "modere",
+      "seuil": 5,
+      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80",
+      "id": "plt-002"
+    },
+    {
       "id": "plt-003",
       "name": "Basilic Grand Vert",
       "scientificName": "Ocimum basilicum",
@@ -23,37 +35,40 @@
       "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-004",
       "name": "Basilic Pourpre",
       "scientificName": "Ocimum basilicum purpurascens",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Fréquent",
-      "quantity": 1,
+      "category": "interieur",
+      "quantity": 10,
       "price": 16,
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
+      "exposition": "",
+      "watering": "",
+      "seuil": 5,
+      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80",
+      "id": "plt-004"
     },
     {
-      "id": "plt-005",
       "name": "Romarin Officinal",
       "scientificName": "Salvia rosmarinus",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
+      "category": "interieur",
       "quantity": 53,
-      "price": 15.5,
-      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+      "price": 15,
+      "exposition": "",
+      "watering": "",
+      "seuil": 5,
+      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80",
+      "id": "plt-005"
     },
     {
-      "id": "plt-006",
       "name": "Thym Commun",
       "scientificName": "Thymus vulgaris",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 49,
+      "category": "ornementale",
+      "quantity": 50,
       "price": 35,
-      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
+      "exposition": "",
+      "watering": "",
+      "seuil": 5,
+      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80",
+      "id": "plt-006"
     },
     {
       "id": "plt-007",
@@ -221,15 +236,16 @@
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-022",
       "name": "Absinthe Marocaine",
       "scientificName": "Artemisia absinthium",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
+      "category": "fruitier",
       "quantity": 23,
       "price": 16,
-      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
+      "exposition": "soleil",
+      "watering": "modere",
+      "seuil": 5,
+      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80",
+      "id": "plt-022"
     },
     {
       "id": "plt-023",
@@ -1244,15 +1260,16 @@
       "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-115",
       "name": "Yucca Gloriosa",
       "scientificName": "Yucca gloriosa",
-      "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
+      "category": "fruitier",
       "quantity": 22,
       "price": 165.5,
-      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
+      "exposition": "",
+      "watering": "",
+      "seuil": 5,
+      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80",
+      "id": "plt-115"
     },
     {
       "id": "plt-116",
@@ -1288,37 +1305,16 @@
       "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-119",
       "name": "Pétunia Retombant",
       "scientificName": "Petunia hybrida",
-      "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Fréquent",
-      "quantity": 50,
+      "category": "ornementale",
+      "quantity": 1,
       "price": 81,
-      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-120",
-      "name": "Souci des Jardins",
-      "scientificName": "Calendula officinalis",
-      "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": 5,
-      "price": 109.5,
-      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "name": "ghjk",
-      "scientificName": "dfgh",
-      "category": "aromatique",
       "exposition": "soleil",
-      "watering": "faible",
-      "quantity": 765,
-      "price": 785,
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80",
-      "id": "ZlZBIj0"
+      "watering": "frequent",
+      "seuil": 5,
+      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80",
+      "id": "plt-119"
     }
   ]
 }
