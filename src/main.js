@@ -12,11 +12,6 @@ const form = document.querySelector("#formPlante");
 const container = document.querySelector("#plants-container");
 
 export const plantes = await chargerPlantes();
-const formModification = document.querySelector("#formModification");
-const sectionModifier = document.querySelector("#modifier");
-
-
-let idModifier = null;
 
 // Afficher les plantes
 afficherPlantes(plantes);
@@ -121,11 +116,19 @@ container.addEventListener("click", async (e) => {
 // Modification d'une plante
 
 
+// Variables du formulaire de modification
+const formModification = document.querySelector("#formModification");
+const sectionModifier = document.querySelector("#modifier");
+
+let idModifier = null;
+
+
+// Détecter le clic sur Modifier
 container.addEventListener("click", (e) => {
 
     if (e.target.classList.contains("btn-edit")) {
 
-        // Récupérer l'id
+        // Récupérer l'id de la plante
         idModifier = e.target.dataset.id;
 
         // Chercher la plante
@@ -144,17 +147,24 @@ container.addEventListener("click", (e) => {
         document.querySelector("#editPrix").value = plante.price;
         document.querySelector("#editExposition").value = plante.exposition;
         document.querySelector("#editArrosage").value = plante.watering;
-        document.querySelector("#editSeuil").value = plante.Stock;
+        document.querySelector("#editSeuil").value = plante.seuil;
         document.querySelector("#editImage").value = plante.image;
+
+        // Aller automatiquement vers le formulaire
+        sectionModifier.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     }
 
 });
 
+
+// Enregistrer les modifications
 formModification.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
-    // Récupérer les nouvelles valeurs
     const planteModifiee = {
 
         name: document.querySelector("#editNom").value,
@@ -165,22 +175,22 @@ formModification.addEventListener("submit", async (e) => {
         exposition: document.querySelector("#editExposition").value,
         watering: document.querySelector("#editArrosage").value,
         seuil: Number(document.querySelector("#editSeuil").value),
-        image: document.querySelector("#editImage").value.trim(),
+        image: document.querySelector("#editImage").value.trim()
 
     };
 
     try {
 
-        // Modifier dans la base de données
+        // Modifier la plante dans l'API
         await modifierPlantes(idModifier, planteModifiee);
 
         // Récupérer les nouvelles données
         const nouvellesPlantes = await chargerPlantes();
 
-        // Actualiser le tableau des plantes
+        // Actualiser le tableau
         plantes.splice(0, plantes.length, ...nouvellesPlantes);
 
-        // Réafficher les plantes
+        // Actualiser les cartes
         afficherPlantes(plantes);
 
         alert("Modification réussie !");
@@ -191,6 +201,7 @@ formModification.addEventListener("submit", async (e) => {
         // Cacher le formulaire
         sectionModifier.classList.add("hidden");
 
+        // Réinitialiser l'id
         idModifier = null;
 
     } catch (error) {
@@ -201,6 +212,9 @@ formModification.addEventListener("submit", async (e) => {
     }
 
 });
+
+
+// Bouton Annuler
 document.querySelector("#btnAnnuler").addEventListener("click", () => {
 
     formModification.reset();
@@ -210,27 +224,31 @@ document.querySelector("#btnAnnuler").addEventListener("click", () => {
     idModifier = null;
 
 });
+
 // dashboard KPI calcul de quantités total du plantes avec reduce()
-let initialValue =0;
- const qTotal = plantes.reduce((acc , plante ) => 
-    acc + plante.quantity , initialValue 
- );
- console.log(qTotal)
- const quantite = document.querySelector("#totalStock")
- quantite.textContent = qTotal 
+
+
+const qTotal = plantes.reduce((acc, plante) =>
+    acc + plante.quantity,0
+);
+console.log(qTotal)
+
+const quantite = document.querySelector("#totalStock")
+
+quantite.textContent = qTotal
 
 
 
- // dashboard KPI calcul de le nombre total de références avec length
+// dashboard KPI calcul de le nombre total de références avec length
 
 
 
- const totalReferences = plantes.length
+const totalReferences = plantes.length
 
 const references = document.querySelector("#totalReferences");
 
 references.textContent = totalReferences;
-     
+
 
 // dashboard KPI calcul du plantes en stock faible avec filter
 
@@ -239,6 +257,7 @@ const stockFaible = plantes.filter(p => p.quantity < 5);
 const nombreStockFaible = stockFaible.length;
 
 const stockFaibleElement = document.querySelector("#stockFaible");
+
 stockFaibleElement.textContent = nombreStockFaible;
 
 // dashboard KPI calcul du valeur financiére avec reduce
@@ -252,3 +271,5 @@ console.log(totalFinanciere);
 
 const result = document.querySelector("#totalValeur");
 result.textContent = totalFinanciere + " DH";
+
+
