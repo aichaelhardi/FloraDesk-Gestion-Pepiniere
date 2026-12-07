@@ -321,7 +321,7 @@ triPrix.addEventListener("change", (e) => {
     if (valeur === "prix-asc") {
 
 
-        const triPrix = plantes.sort((a, b) => a.price -b.price )
+        const triPrix = plantes.sort((a, b) => a.price - b.price)
         console.log(triPrix)
         afficherPlantes(triPrix);
     }
@@ -338,7 +338,7 @@ triPrix2.addEventListener("change", (e) => {
     if (valeur === "prix-desc") {
 
 
-        const triPrix2 = plantes.sort((a, b) => b.price -a.price )
+        const triPrix2 = plantes.sort((a, b) => b.price - a.price)
         console.log(triPrix2)
         afficherPlantes(triPrix2);
     }
@@ -354,7 +354,7 @@ triStock.addEventListener("change", (e) => {
     if (valeur === "quantite-asc") {
 
 
-        const triStock = plantes.sort((a, b) => a.quantity-b.quantity )
+        const triStock = plantes.sort((a, b) => a.quantity - b.quantity)
         console.log(triStock)
         afficherPlantes(triStock);
     }
@@ -370,8 +370,26 @@ triStock2.addEventListener("change", (e) => {
     if (valeur === "quantite-desc") {
 
 
-        const triStock2 = plantes.sort((a, b) => b.quantity-a.quantity )
+        const triStock2 = plantes.sort((a, b) => b.quantity - a.quantity)
         console.log(triStock2)
         afficherPlantes(triStock2);
     }
 });
+// filtrer par catégorie
+const categorie = document.querySelector("#categorie");
+
+categorie.addEventListener("change", (e) => {
+
+    const valeur = e.target.value;
+
+    if (valeur === "") {
+
+        afficherPlantes(plantes);
+    } else {
+
+        const CResult = plantes.filter(
+            plante => plante.category === categorie.value);
+        console.log(CResult)
+        afficherPlantes(CResult)
+    }
+    });
