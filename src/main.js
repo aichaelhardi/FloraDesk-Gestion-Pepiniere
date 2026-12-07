@@ -210,3 +210,44 @@ document.querySelector("#btnAnnuler").addEventListener("click", () => {
     idModifier = null;
 
 });
+// dashboard KPI calcul de quantités total du plantes avec reduce()
+let initialValue =0;
+ const qTotal = plantes.reduce((acc , plante ) => 
+    acc + plante.quantity , initialValue 
+ );
+ console.log(qTotal)
+ const quantite = document.querySelector("#totalStock")
+ quantite.textContent = qTotal 
+
+
+
+ // dashboard KPI calcul de le nombre total de références avec length
+
+
+
+ const totalReferences = plantes.length
+
+const references = document.querySelector("#totalReferences");
+
+references.textContent = totalReferences;
+     
+
+// dashboard KPI calcul du plantes en stock faible avec filter
+
+const stockFaible = plantes.filter(p => p.quantité < 5);
+
+const nombreStockFaible = stockFaible.length;
+const stockFaibleElement = document.querySelector("#stockFaible");
+stockFaibleElement.textContent = nombreStockFaible;
+
+// dashboard KPI calcul du valeur financiére avec reduce
+
+const totalFinanciere = plantes.reduce((acc, plante) =>
+    acc + (plante.quantity * plante.price),
+    0
+);
+
+console.log(totalFinanciere);
+
+const result = document.querySelector("#totalValeur");
+result.textContent = totalFinanciere + " DH";
