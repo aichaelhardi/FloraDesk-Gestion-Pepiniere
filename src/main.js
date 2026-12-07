@@ -234,9 +234,10 @@ references.textContent = totalReferences;
 
 // dashboard KPI calcul du plantes en stock faible avec filter
 
-const stockFaible = plantes.filter(p => p.quantité < 5);
+const stockFaible = plantes.filter(p => p.quantity < 5);
 
 const nombreStockFaible = stockFaible.length;
+
 const stockFaibleElement = document.querySelector("#stockFaible");
 stockFaibleElement.textContent = nombreStockFaible;
 
