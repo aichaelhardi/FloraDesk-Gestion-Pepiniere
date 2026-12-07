@@ -9,6 +9,7 @@ const inputPrice = document.getElementById("prix");
 const inputExposure = document.getElementById("exposition");
 const inputWatering = document.getElementById("arrosage");
 const inputStock = document.getElementById("seuil");
+const inputImage = document.querySelector("#image");
 
 // Récupération des éléments d'erreur
 const erreurNom = document.querySelector('[data-error-for="nom"]');
@@ -26,7 +27,7 @@ const regexScience = /^[A-Za-zÀ-ÿ\s.-]{2,100}$/;
 const regexPrice = /^\d+(\.\d{1,2})?$/;
 const regexStock = /^\d+$/;
 const regexQuantity = /^\d+$/;
-
+const regexImage = /^https?:\/\/.+/i;
 // Validation
 export function validerFormulaire() {
 
@@ -120,6 +121,10 @@ export function validerFormulaire() {
         erreurWatering.textContent = "";
         erreurWatering.classList.add("hidden");
     }
+    if (!regexImage.test(inputImage.value.trim())) {
+    console.log("URL de l'image invalide");
+    return null;
+}
 
     // Si le formulaire est valide, retourner l'objet
     if (valide) {
@@ -131,7 +136,7 @@ export function validerFormulaire() {
             watering: inputWatering.value,
             quantity: Number(inputQUantity.value),
             price: Number(inputPrice.value),
-            image: "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
+            image: inputImage.value.trim()
         };
     }
 

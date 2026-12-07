@@ -1,17 +1,28 @@
+
 import { afficherPlantes } from "./ui.js";
-import { chargerPlantes, ajouterPlante,supprimerPlantes} from "./api.js";
+import {
+    chargerPlantes,
+    ajouterPlante,
+    supprimerPlantes,
+    modifierPlantes
+} from "./api.js";
 import { validerFormulaire } from "./validation.js";
 
 const form = document.querySelector("#formPlante");
 const container = document.querySelector("#plants-container");
 
 export const plantes = await chargerPlantes();
+const formModification = document.querySelector("#formModification");
+const sectionModifier = document.querySelector("#modifier");
+
+
+let idModifier = null;
 
 // Afficher les plantes
 afficherPlantes(plantes);
 
 
-// Ajouter une plante
+// Ajouter ou modifier une plante
 form.addEventListener("submit", async (e) => {
 
     e.preventDefault();
@@ -21,30 +32,46 @@ form.addEventListener("submit", async (e) => {
     if (obj === null) {
         return;
     }
-    else {
-        try {
+
+    try {
+
+        if (idModifier !== null) {
+
+            const confirmation = confirm(
+                "Voulez-vous vraiment modifier cette plante ?"
+            );
+
+            if (!confirmation) return;
+
+            await modifierPlantes(idModifier, obj);
+
+            alert("Plante modifiée avec succès");
+
+            idModifier = null;
+
+        } else {
 
             await ajouterPlante(obj);
 
-            const nouvellesPlantes = await chargerPlantes();
-
-            plantes.splice(0, plantes.length, ...nouvellesPlantes);
-
-            afficherPlantes(plantes);
-
             alert("Plante ajoutée avec succès");
-
-            form.reset();
-
-        } catch (error) {
-            console.log(error);
         }
+
+        const nouvellesPlantes = await chargerPlantes();
+
+        plantes.splice(0, plantes.length, ...nouvellesPlantes);
+
+        afficherPlantes(plantes);
+
+        form.reset();
+
+    } catch (error) {
+        console.log(error);
     }
 
 });
 
 
-// Search plantes
+// Recherche des plantes
 const searchInput = document.querySelector("#recherche");
 
 searchInput.addEventListener("input", (e) => {
@@ -88,4 +115,98 @@ container.addEventListener("click", async (e) => {
             }
         }
     }
+});
+
+
+// Modification d'une plante
+
+
+container.addEventListener("click", (e) => {
+
+    if (e.target.classList.contains("btn-edit")) {
+
+        // Récupérer l'id
+        idModifier = e.target.dataset.id;
+
+        // Chercher la plante
+        const plante = plantes.find(p => p.id == idModifier);
+
+        if (!plante) return;
+
+        // Afficher le formulaire
+        sectionModifier.classList.remove("hidden");
+
+        // Remplir les champs
+        document.querySelector("#editNom").value = plante.name;
+        document.querySelector("#editNomScientifique").value = plante.scientificName;
+        document.querySelector("#editType").value = plante.category;
+        document.querySelector("#editQuantite").value = plante.quantity;
+        document.querySelector("#editPrix").value = plante.price;
+        document.querySelector("#editExposition").value = plante.exposition;
+        document.querySelector("#editArrosage").value = plante.watering;
+        document.querySelector("#editSeuil").value = plante.Stock;
+        document.querySelector("#editImage").value = plante.image;
+    }
+
+});
+
+formModification.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    // Récupérer les nouvelles valeurs
+    const planteModifiee = {
+
+        name: document.querySelector("#editNom").value,
+        scientificName: document.querySelector("#editNomScientifique").value,
+        category: document.querySelector("#editType").value,
+        quantity: Number(document.querySelector("#editQuantite").value),
+        price: Number(document.querySelector("#editPrix").value),
+        exposition: document.querySelector("#editExposition").value,
+        watering: document.querySelector("#editArrosage").value,
+        seuil: Number(document.querySelector("#editSeuil").value),
+        image: document.querySelector("#editImage").value.trim(),
+
+    };
+
+    try {
+
+        // Modifier dans la base de données
+        await modifierPlantes(idModifier, planteModifiee);
+
+        // Récupérer les nouvelles données
+        const nouvellesPlantes = await chargerPlantes();
+
+        // Actualiser le tableau des plantes
+        plantes.splice(0, plantes.length, ...nouvellesPlantes);
+
+        // Réafficher les plantes
+        afficherPlantes(plantes);
+
+        alert("Modification réussie !");
+
+        // Vider le formulaire
+        formModification.reset();
+
+        // Cacher le formulaire
+        sectionModifier.classList.add("hidden");
+
+        idModifier = null;
+
+    } catch (error) {
+
+        console.log(error);
+        alert("Erreur lors de la modification");
+
+    }
+
+});
+document.querySelector("#btnAnnuler").addEventListener("click", () => {
+
+    formModification.reset();
+
+    sectionModifier.classList.add("hidden");
+
+    idModifier = null;
+
 });

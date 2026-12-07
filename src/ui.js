@@ -3,45 +3,44 @@ export async function afficherPlantes(result) {
 
     const container = document.querySelector("#plants-container");
 
-        // Vider le conteneur
-        container.innerHTML = "";
+    // Vider le conteneur
+    container.innerHTML = "";
 
-        // Vérifier si les plantes existent
-        if (result.length === 0) {
+    // Vérifier si les plantes existent
+    if (result.length === 0) {
 
-            container.innerHTML = `
+        container.innerHTML = `
                 <p>Aucune plante disponible.</p>
             `;
-      
-        } else {
 
-            // Parcourir les plantes
-            result.forEach(plante => {
+    } else {
 
-                // Créer une carte
-                const card = document.createElement("article");
-                card.dataset.id = plante.id;
-              
+        // Parcourir les plantes
+        result.forEach(plante => {
 
-                card.className = "bg-white border border-green-100 rounded-2xl p-4";
+            // Créer une carte
+            const card = document.createElement("article");
+            card.dataset.id = plante.id;
 
-                // Vérifier le stock
-                let stock;
 
-                if (plante.quantity <= 5) {
-                    stock = "Stock faible";
-                } else {
-                    stock = "Disponible";
-                }
+            card.className = "bg-white border border-green-100 rounded-2xl p-4";
 
-                // Afficher les informations
-                card.innerHTML = `
-                    <img 
-                        src="${plante.image}"
-                        alt="${plante.name}"
-                        class="w-full h-48 object-cover rounded-xl"
-                    >
+            // Vérifier le stock
+            let stock;
 
+            if (plante.quantity <= 5) {
+                stock = "Stock faible";
+            } else {
+                stock = "Disponible";
+            }
+
+            // Afficher les informations
+            card.innerHTML = `
+                  <img
+                src="${plante.image}"
+                alt="${plante.name}"
+               class="w-full h-48 object-cover rounded-xl">
+                    
                     <h3 class="font-bold text-lg text-forest mt-3">
                         ${plante.id}
                     </h3>
@@ -76,7 +75,7 @@ export async function afficherPlantes(result) {
                     <p class="text-sm font-semibold mt-3">
                         ${stock}
                     </p>
-
+                 
                     <div class="flex gap-2 mt-4">
 
                         <button 
@@ -95,10 +94,10 @@ export async function afficherPlantes(result) {
                     </div>
                 `;
 
-                // Ajouter la carte dans le conteneur
-                container.appendChild(card);
+            // Ajouter la carte dans le conteneur
+            container.appendChild(card);
 
-            });
+        });
 
-        }
+    }
 }

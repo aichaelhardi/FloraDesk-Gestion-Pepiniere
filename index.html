@@ -577,6 +577,134 @@
             </form>
         </section>
 
+
+        <!-- SECTION MODIFICATION -->
+        <section id="modifier" class="hidden bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6">
+
+            <div class="mb-5">
+                <h2 class="text-xl font-bold text-forest">
+                    Modifier une plante
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Modifiez les informations de la plante sélectionnée.
+                </p>
+            </div>
+
+            <form id="formModification" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Nom -->
+                <div>
+                    <label for="editNom" class="block mb-2 font-medium">
+                        Nom de la plante *
+                    </label>
+                    <input type="text" id="editNom" required
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+                </div>
+
+                <!-- Nom scientifique -->
+                <div>
+                    <label for="editNomScientifique" class="block mb-2 font-medium">
+                        Nom scientifique
+                    </label>
+                    <input type="text" id="editNomScientifique"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+                </div>
+
+                <!-- Catégorie -->
+                <div>
+                    <label for="editType" class="block mb-2 font-medium">
+                        Catégorie *
+                    </label>
+                    <select id="editType" required class="w-full border border-green-100 rounded-xl px-4 py-3">
+                        <option value="">Choisir une catégorie</option>
+                        <option value="aromatique">Aromatique</option>
+                        <option value="interieur">Plante d'intérieur</option>
+                        <option value="ornementale">Ornementale</option>
+                        <option value="fruitier">Fruitier</option>
+                        <option value="exterieur">Plante d'extérieur</option>
+                    </select>
+                </div>
+
+                <!-- Quantité -->
+                <div>
+                    <label for="editQuantite" class="block mb-2 font-medium">
+                        Quantité *
+                    </label>
+                    <input type="number" id="editQuantite" min="0" required
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+                </div>
+
+                <!-- Prix -->
+                <div>
+                    <label for="editPrix" class="block mb-2 font-medium">
+                        Prix (DH) *
+                    </label>
+                    <input type="number" id="editPrix" min="0" step="0.01" required
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+                </div>
+
+                <!-- Exposition -->
+                <div>
+                    <label for="editExposition" class="block mb-2 font-medium">
+                        Exposition
+                    </label>
+                    <select id="editExposition" class="w-full border border-green-100 rounded-xl px-4 py-3">
+                        <option value="">Choisir</option>
+                        <option value="soleil">Soleil</option>
+                        <option value="mi-ombre">Mi-ombre</option>
+                        <option value="ombre">Ombre</option>
+                    </select>
+                </div>
+
+                <!-- Arrosage -->
+                <div>
+                    <label for="editArrosage" class="block mb-2 font-medium">
+                        Arrosage
+                    </label>
+                    <select id="editArrosage" class="w-full border border-green-100 rounded-xl px-4 py-3">
+                        <option value="">Choisir</option>
+                        <option value="faible">Faible</option>
+                        <option value="modere">Modéré</option>
+                        <option value="frequent">Fréquent</option>
+                    </select>
+                </div>
+
+                <!-- Seuil -->
+                <div>
+                    <label for="editSeuil" class="block mb-2 font-medium">
+                        Seuil d'alerte *
+                    </label>
+                    <input type="number" id="editSeuil" min="0" required
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+                    <div>
+                        <label for="editImage" class="block mb-2 font-medium">
+                            URL de l'image *
+                        </label>
+
+                        <input type="url" id="editImage" name="image" placeholder="https://exemple.com/plante.jpg"
+                            required class="w-full border border-green-100 rounded-xl px-4 py-3">
+                    </div>
+                    >
+                </div>
+
+                <!-- Boutons -->
+                <div class="md:col-span-2 flex flex-wrap gap-3 mt-3">
+
+                    <button type="submit" class="bg-forest text-white px-6 py-3 rounded-xl">
+                        Enregistrer les modifications
+                    </button>
+
+                    <button type="button" id="btnAnnuler" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-xl">
+                        Annuler
+                    </button>
+
+                </div>
+
+            </form>
+        </section>
+
+
         <!-- ================= FOOTER ================= -->
         <footer class="bg-forest text-white mt-8">
 

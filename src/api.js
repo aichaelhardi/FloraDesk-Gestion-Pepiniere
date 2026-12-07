@@ -65,3 +65,22 @@ export async function supprimerPlantes(id) {
         throw error;
     }
 }
+//modifier une plante (PUT)
+export async function modifierPlantes(id,plante) {
+
+        const response = await fetch(`${url}/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body:JSON.stringify(plante)
+        });
+        
+
+        if (!response.ok) {
+            throw new Error("Erreur lors de la modification");
+        }
+
+        return await response.json();
+    };
+   
