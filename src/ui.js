@@ -20,18 +20,21 @@ export async function afficherPlantes(result) {
 
             // Créer une carte
             const card = document.createElement("article");
-           
 
 
-          
+
+
 
             // Vérifier le stock
             let stock;
+            let couleurStock;
 
             if (plante.quantity <= 5) {
-                stock = "Stock faible";
+                stock = "Stock critique";
+                couleurStock = " text-red-700";
             } else {
                 stock = "Disponible";
+                couleurStock =" text-green-700";
             }
 
             // Afficher les informations
@@ -70,10 +73,9 @@ export async function afficherPlantes(result) {
                         Arrosage : ${plante.watering}
                     </p>
 
-                    <p class="text-sm font-semibold mt-3">
-                        ${stock}
+                   <p class="text-sm font-semibold mt-3 p-3 rounded-lg ${couleurStock}">
+                   ${stock}
                     </p>
-                 
                     <div class="flex gap-2 mt-4">
 
                         <button 
