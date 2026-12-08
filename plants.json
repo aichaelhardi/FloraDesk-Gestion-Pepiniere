@@ -12,27 +12,16 @@
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "name": "Menthe Poivrée",
-      "scientificName": "Mentha piperita",
+      "name": "Basilic Grand Vo",
+      "scientificName": "Ocimum basilicum",
       "category": "interieur",
-      "quantity": 7,
-      "price": 30,
-      "exposition": "soleil",
+      "quantity": 23,
+      "price": 1,
+      "exposition": "mi-ombre",
       "watering": "modere",
       "seuil": 5,
-      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80",
-      "id": "plt-002"
-    },
-    {
-      "id": "plt-003",
-      "name": "Basilic Grand Vert",
-      "scientificName": "Ocimum basilicum",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Fréquent",
-      "quantity": 23,
-      "price": 19,
-      "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
+      "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80",
+      "id": "plt-003"
     },
     {
       "name": "Basilic Pourpre",

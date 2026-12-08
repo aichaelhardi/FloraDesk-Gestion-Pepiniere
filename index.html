@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -5,7 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk | Gestion de pépinière</title>
-
     <link rel="stylesheet" href="./src/output.css">
 </head>
 
@@ -25,6 +25,7 @@
 
             <nav class="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm font-medium">
                 <a href="#accueil" class="hover:text-leaf transition">Accueil</a>
+                <a href="#dashboard" class="hover:text-leaf transition">Tableau de bord</a>
                 <a href="#inventaire" class="hover:text-leaf transition">Inventaire</a>
                 <a href="#alertes" class="hover:text-leaf transition">Alertes</a>
                 <a href="#meteo" class="hover:text-leaf transition">Météo</a>
@@ -33,7 +34,6 @@
 
         </div>
     </header>
-
 
     <!-- ================= HERO ================= -->
     <section id="accueil" class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
@@ -62,8 +62,10 @@
             </div>
 
             <div class="h-64 md:h-full min-h-64">
-                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80"
-                    alt="Jardin de plantes" class="w-full h-full object-cover">
+                <img
+                    src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80"
+                    alt="Jardin de plantes"
+                    class="w-full h-full object-cover">
             </div>
 
         </div>
@@ -72,254 +74,87 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
 
-        <!-- ================= DASHBOARD / KPIs ================= -->
-        <section id="dashboard" class="mb-6">
+        <!-- ================= DASHBOARD + METEO ================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
 
-            <div class="mb-4">
-                <h2 class="text-xl font-bold text-forest">
-                    📊 Tableau de bord
-                </h2>
-                <p class="text-sm text-gray-500 mt-1">
-                    Vue globale de votre pépinière.
-                </p>
-            </div>
+            <!-- ================= DASHBOARD ================= -->
+            <section id="dashboard" class="lg:col-span-2">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="mb-4">
+                    <h2 class="text-xl font-bold text-forest">
+                        📊 Tableau de bord
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Vue globale de votre pépinière.
+                    </p>
+                </div>
 
-                <!-- KPI 1 : REFERENCES -->
-                <div class="bg-white border border-green-100 rounded-2xl p-5">
-                    <div class="flex justify-between items-center">
+                <!-- KPI CARDS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- KPI 1 : REFERENCES -->
+                    <div class="bg-white border border-green-100 rounded-2xl p-5">
                         <p class="text-sm text-gray-500">Total des références</p>
 
+                        <p id="totalReferences" class="text-3xl font-bold text-forest mt-3">
+                            0
+                        </p>
+
+                        <p class="text-xs text-gray-400 mt-1">
+                            Plantes différentes
+                        </p>
                     </div>
 
-                    <p id="totalReferences" class="text-3xl font-bold text-forest mt-3">
-                        0
-                    </p>
-
-                    <p class="text-xs text-gray-400 mt-1">
-                        Plantes différentes
-                    </p>
-                </div>
-
-                <!-- KPI 2 : STOCK TOTAL -->
-                <div class="bg-white border border-green-100 rounded-2xl p-5">
-                    <div class="flex justify-between items-center">
+                    <!-- KPI 2 : STOCK TOTAL -->
+                    <div class="bg-white border border-green-100 rounded-2xl p-5">
                         <p class="text-sm text-gray-500">Quantité totale</p>
 
+                        <p id="totalStock" class="text-3xl font-bold text-forest mt-3">
+                            0
+                        </p>
+
+                        <p class="text-xs text-gray-400 mt-1">
+                            Unités en stock
+                        </p>
                     </div>
 
-                    <p id="totalStock" class="text-3xl font-bold text-forest mt-3">
-                        0
-                    </p>
-
-                    <p class="text-xs text-gray-400 mt-1">
-                        Unités en stock
-                    </p>
-
-                </div>
-
-                <!-- KPI 3 : VALEUR FINANCIERE -->
-                <div class="bg-white border border-green-100 rounded-2xl p-5">
-                    <div class="flex justify-between items-center">
+                    <!-- KPI 3 : VALEUR FINANCIERE -->
+                    <div class="bg-white border border-green-100 rounded-2xl p-5">
                         <p class="text-sm text-gray-500">Valeur financière</p>
 
+                        <p id="totalValeur" class="text-3xl font-bold text-forest mt-3">
+                            0 DH
+                        </p>
+
+                        <p class="text-xs text-gray-400 mt-1">
+                            Valeur totale de l'inventaire
+                        </p>
                     </div>
 
-                    <p id="totalValeur" class="text-3xl font-bold text-forest mt-3">
-                        0 DH
-                    </p>
-
-                    <p class="text-xs text-gray-400 mt-1">
-                        Valeur totale de l'inventaire
-                    </p>
-                </div>
-                <!-- KPI 4 : STOCK FAIBLE -->
-                <div class="bg-white border border-green-100 rounded-2xl p-5">
-                    <div class="flex justify-between items-center">
+                    <!-- KPI 4 : STOCK FAIBLE -->
+                    <div class="bg-white border border-green-100 rounded-2xl p-5">
                         <p class="text-sm text-gray-500">Stock faible</p>
-                    </div>
 
-                    <p id="stockFaible" class="text-3xl font-bold text-forest mt-3">
-                        0
-                    </p>
-                </div>
-
-
-            </div>
-        </section>
-
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-
-            <!-- ================= INVENTAIRE ================= -->
-            <section id="inventaire" class="lg:col-span-2 bg-white rounded-2xl border border-green-100 p-4 sm:p-6">
-
-                <!-- INVENTORY HEADER -->
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
-
-                    <div>
-                        <h2 class="text-xl font-bold text-forest">🌿 Mon inventaire</h2>
-                        <p class="text-sm text-gray-500 mt-1">Retrouvez vos plantes facilement.</p>
-                    </div>
-
-                    <a href="#ajouter"
-                        class="bg-forest text-white px-4 py-2 rounded-xl text-sm hover:bg-leaf transition">
-                        + Ajouter une plante
-                    </a>
-
-                </div>
-
-                <!-- SEARCH & FILTER -->
-
-                <!-- SEARCH, FILTER & SORT -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
-
-                    <!-- RECHERCHE -->
-                    <div>
-                        <label for="recherche" class="sr-only">Rechercher une plante</label>
-
-                        <input id="recherche" type="search" placeholder="🔍 Rechercher une plante..."
-                            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-leaf">
-                    </div>
-
-                    <!-- FILTRE PAR CATEGORIE -->
-                    <div>
-                        <label for="categorie" class="sr-only">Filtrer par catégorie</label>
-
-                        <select id="categorie"
-                            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
-
-                            <option value="">Toutes les catégories</option>
-                            <option value="aromatique">Aromatiques</option>
-                            <option value="interieur">Plantes d'intérieur</option>
-                            <option value="ornementale">Ornementales</option>
-                            <option value="fruitier">Plantes fruitières</option>
-                            <option value="exterieur">Plantes d'extérieur</option>
-
-                        </select>
-                    </div>
-
-                    <!-- TRI -->
-                    <div>
-                        <label for="tri" class="sr-only">Trier les plantes</label>
-
-                        <select id="tri"
-                            class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
-
-                            <option value="">Trier par...</option>
-                            <option value="nom-asc">Nom : A → Z</option>
-                            <option value="nom-desc">Nom : Z → A</option>
-                            <option value="prix-asc">Prix : croissant</option>
-                            <option value="prix-desc">Prix : décroissant</option>
-                            <option value="quantite-asc">Stock : croissant</option>
-                            <option value="quantite-desc">Stock : décroissant</option>
-
-                        </select>
+                        <p id="stockFaible" class="text-3xl font-bold text-forest mt-3">
+                            0
+                        </p>
                     </div>
 
                 </div>
-
-                <!-- PLANTS GRID -->
-                <div id="plants-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                </div>
-
-                <!-- PAGINATION -->
-                <nav aria-label="Pagination des plantes" class="flex justify-center items-center mt-5">
-
-                    <div class="flex items-center gap-2">
-
-                        <button type="button" aria-label="Page précédente"
-                            class="px-3 py-2 rounded-lg border border-green-100 bg-white text-gray-500 hover:bg-sage transition text-sm">
-                            ←
-                        </button>
-
-                        <button type="button" aria-current="page"
-                            class="w-10 h-10 rounded-lg bg-forest text-white font-semibold text-sm">
-                            1
-                        </button>
-
-                        <button type="button"
-                            class="w-10 h-10 rounded-lg border border-green-100 bg-white hover:bg-sage transition text-sm">
-                            2
-                        </button>
-
-                        <button type="button"
-                            class="w-10 h-10 rounded-lg border border-green-100 bg-white hover:bg-sage transition text-sm">
-                            3
-                        </button>
-
-                        <button type="button" aria-label="Page suivante"
-                            class="px-3 py-2 rounded-lg border border-green-100 bg-white text-gray-500 hover:bg-sage transition text-sm">
-                            →
-                        </button>
-
-                    </div>
-
-                </nav>
-
-                <p class="text-center text-xs text-gray-400 mt-2">
-                    Page 1 sur 3
-                </p>
-
-
-                <!-- STOCK ALERT -->
-                <section id="alertes" class="mt-6 bg-orange-50 border border-orange-100 rounded-2xl p-4">
-
-                    <div class="flex items-start gap-3">
-
-                        <div class="bg-orange-100 rounded-xl p-3 text-xl">
-                            ⚠️
-                        </div>
-
-                        <div class="flex-1">
-
-                            <h3 class="font-bold text-orange-800">Alerte de stock</h3>
-
-                            <p class="text-sm text-orange-700 mt-1">
-                                Une plante nécessite votre attention.
-                            </p>
-
-                            <div class="bg-white rounded-xl p-3 mt-3 flex flex-col sm:flex-row justify-between gap-3">
-
-                                <div>
-                                    <p class="font-semibold text-gray-800">Romarin</p>
-                                    <p class="text-xs text-gray-500">
-                                        Stock actuel : 3 unités
-                                    </p>
-                                </div>
-
-                                <div class="text-sm text-orange-700 font-medium">
-                                    Minimum : 5 unités
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
             </section>
-
 
             <!-- ================= WEATHER ================= -->
             <aside id="meteo" class="space-y-4">
 
-                <!-- WEATHER CARD -->
-                <section class="bg-white rounded-2xl border border-green-100 p-5">
+                <section class="bg-white rounded-2xl border border-green-100 p-5 h-full">
 
-                    <div class="flex justify-between items-center mb-4">
-
-                        <div>
-                            <h2 class="font-bold text-forest text-lg">Météo</h2>
-                            <p class="text-xs text-gray-500 mt-1">Conditions de votre région</p>
-                        </div>
-
-                        <span class="text-2xl"></span>
-
+                    <div class="mb-4">
+                        <h2 class="font-bold text-forest text-lg">
+                            🌤️ Météo
+                        </h2>
+                        <p class="text-xs text-gray-500 mt-1">
+                            Conditions de votre région
+                        </p>
                     </div>
 
                     <label for="ville" class="text-xs text-gray-500 block mb-2">
@@ -352,73 +187,62 @@
 
                     </select>
 
-
-                    <!-- WEATHER DISPLAY -->
+                    <!-- AFFICHAGE METEO -->
                     <div class="bg-sage rounded-2xl p-4 text-center">
 
-                        <p class="text-sm text-forest font-medium">Safi</p>
+                        <p id="meteoVille" class="text-sm text-forest font-medium">
+                            Safi
+                        </p>
 
                         <div class="flex justify-center items-center gap-3 my-4">
 
                             <span class="text-5xl">🌤️</span>
 
                             <div>
-                                <p class="text-4xl font-bold text-forest">22°C</p>
-                                <p class="text-sm text-gray-600">Partiellement nuageux</p>
+                                <p id="temperature" class="text-4xl font-bold text-forest">
+                                    -- °C
+                                </p>
+
+                                <p class="text-sm text-gray-600">
+                                    Conditions actuelles
+                                </p>
                             </div>
 
                         </div>
 
+                        <p id="meteoLoading" class="text-sm text-gray-500 hidden">
+                            Chargement de la météo...
+                        </p>
+
+                        <p id="meteoErreur" class="text-sm text-red-600 hidden"></p>
+
                     </div>
 
-
-                    <!-- WEATHER DETAILS -->
+                    <!-- DETAILS METEO -->
                     <div class="grid grid-cols-2 gap-3 mt-4">
 
                         <div class="bg-cream rounded-xl p-3">
                             <p class="text-xs text-gray-500">💨 Vent</p>
-                            <p class="font-semibold text-sm mt-1">12 km/h</p>
+                            <p id="vent" class="font-semibold text-sm mt-1">
+                                -- km/h
+                            </p>
                         </div>
 
                         <div class="bg-cream rounded-xl p-3">
-                            <p class="text-xs text-gray-500">💧 Humidité</p>
-                            <p class="font-semibold text-sm mt-1">68%</p>
-                        </div>
-
-                        <div class="bg-cream rounded-xl p-3">
-                            <p class="text-xs text-gray-500"> Lever</p>
-                            <p class="font-semibold text-sm mt-1">06:45</p>
-                        </div>
-
-                        <div class="bg-cream rounded-xl p-3">
-                            <p class="text-xs text-gray-500"> Coucher</p>
-                            <p class="font-semibold text-sm mt-1">19:12</p>
+                            <p class="text-xs text-gray-500">💧 Précipitations</p>
+                            <p id="precipitations" class="font-semibold text-sm mt-1">
+                                -- mm
+                            </p>
                         </div>
 
                     </div>
 
-                    <p class="text-xs text-gray-400 text-center mt-4">
-                        Exemple météo statique
-                    </p>
-
-                </section>
-
-
-                <!-- GARDEN TIP -->
-                <section class="bg-lavender rounded-2xl p-5">
-
-                    <div class="flex gap-3 items-start">
-
-
-                        <div>
-                            <h3 class="font-bold text-forest">Le conseil du jardin</h3>
-
-                            <p class="text-sm text-gray-600 leading-relaxed mt-2">
-                                Pensez à vérifier l'humidité de la terre avant
-                                d'arroser. Chaque plante a ses propres besoins !
-                            </p>
-                        </div>
-
+                    <!-- CONSEIL JARDINAGE -->
+                    <div class="bg-lavender rounded-xl p-4 mt-4">
+                        <p id="conseil" class="text-sm text-gray-600 leading-relaxed">
+                            Pensez à vérifier l'humidité de la terre avant
+                            d'arroser. Chaque plante a ses propres besoins !
+                        </p>
                     </div>
 
                 </section>
@@ -427,10 +251,138 @@
 
         </div>
 
+        <!-- ================= INVENTAIRE ================= -->
+        <section id="inventaire"
+            class="bg-white rounded-2xl border border-green-100 p-4 sm:p-6">
 
+            <!-- INVENTORY HEADER -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
+
+                <div>
+                    <h2 class="text-xl font-bold text-forest">
+                        🌿 Mon inventaire
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Retrouvez vos plantes facilement.
+                    </p>
+                </div>
+
+                <a href="#ajouter"
+                    class="bg-forest text-white px-4 py-2 rounded-xl text-sm hover:bg-leaf transition">
+                    + Ajouter une plante
+                </a>
+
+            </div>
+
+            <!-- SEARCH, FILTER & SORT -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
+
+                <!-- RECHERCHE -->
+                <div>
+                    <label for="recherche" class="sr-only">
+                        Rechercher une plante
+                    </label>
+
+                    <input id="recherche" type="search"
+                        placeholder="🔍 Rechercher une plante..."
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-leaf">
+                </div>
+
+                <!-- FILTRE PAR CATEGORIE -->
+                <div>
+                    <label for="categorie" class="sr-only">
+                        Filtrer par catégorie
+                    </label>
+
+                    <select id="categorie"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+                        <option value="">Toutes les catégories</option>
+                        <option value="aromatique">Aromatiques</option>
+                        <option value="interieur">Plantes d'intérieur</option>
+                        <option value="ornementale">Ornementales</option>
+                        <option value="fruitier">Plantes fruitières</option>
+                        <option value="exterieur">Plantes d'extérieur</option>
+
+                    </select>
+                </div>
+
+                <!-- TRI -->
+                <div>
+                    <label for="tri" class="sr-only">
+                        Trier les plantes
+                    </label>
+
+                    <select id="tri"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:ring-2 focus:ring-leaf">
+
+                        <option value="">Trier par...</option>
+                        <option value="nom-asc">Nom : A → Z</option>
+                        <option value="nom-desc">Nom : Z → A</option>
+                        <option value="prix-asc">Prix : croissant</option>
+                        <option value="prix-desc">Prix : décroissant</option>
+                        <option value="quantite-asc">Stock : croissant</option>
+                        <option value="quantite-desc">Stock : décroissant</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- PLANTS GRID -->
+            <div id="plants-container"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 justify-between">
+            </div>
+
+        </section>
+
+        <!-- ================= STOCK ALERT ================= -->
+        <section id="alertes"
+            class="mt-6 bg-orange-50 border border-orange-100 rounded-2xl p-5">
+
+            <div class="flex items-start gap-3">
+
+                <div class="bg-orange-100 rounded-xl p-3 text-xl">
+                    ⚠️
+                </div>
+
+                <div class="flex-1">
+
+                    <h3 class="font-bold text-orange-800">
+                        Alerte de stock
+                    </h3>
+
+                    <p class="text-sm text-orange-700 mt-1">
+                        Une plante nécessite votre attention.
+                    </p>
+
+                    <div class="bg-white rounded-xl p-3 mt-3 flex flex-col sm:flex-row justify-between gap-3">
+
+                        <div>
+                            <p class="font-semibold text-gray-800">
+                                Romarin
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                Stock actuel : 3 unités
+                            </p>
+                        </div>
+
+                        <div class="text-sm text-orange-700 font-medium">
+                            Minimum : 5 unités
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
 
         <!-- ================= ADD PLANT FORM ================= -->
-        <section id="ajouter" class="bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6">
+        <section id="ajouter"
+            class="bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6">
 
             <!-- FORM HEADER -->
             <div class="mb-5">
@@ -444,7 +396,9 @@
             </div>
 
             <!-- PLANT FORM -->
-            <form id="formPlante" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate>
+            <form id="formPlante"
+                class="grid grid-cols-1 md:grid-cols-2 gap-4"
+                novalidate>
 
                 <!-- NAME -->
                 <div class="form-group">
@@ -454,23 +408,29 @@
 
                     <input type="text" id="nom" name="nom"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
-                        placeholder="Ex : Basilic" autocomplete="off" data-field="nom" required>
+                        placeholder="Ex : Basilic"
+                        autocomplete="off"
+                        data-field="nom"
+                        required>
 
-                    <small class="form-error text-red-600 text-xs hidden" data-error-for="nom"
+                    <small class="form-error text-red-600 text-xs hidden"
+                        data-error-for="nom"
                         aria-live="polite"></small>
                 </div>
 
                 <!-- SCIENTIFIC NAME -->
                 <div class="form-group">
                     <label for="nomScientifique" class="block text-sm font-medium mb-2">
-                        Nom scientifique(facultatif)
+                        Nom scientifique (facultatif)
                     </label>
 
                     <input type="text" id="nomScientifique" name="nomScientifique"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
-                        placeholder="Ex : Ocimum basilicum" data-field="nomScientifique">
+                        placeholder="Ex : Ocimum basilicum"
+                        data-field="nomScientifique">
 
-                    <small class="form-error text-red-600 text-xs hidden" data-error-for="nomScientifique"
+                    <small class="form-error text-red-600 text-xs hidden"
+                        data-error-for="nomScientifique"
                         aria-live="polite"></small>
                 </div>
 
@@ -482,16 +442,20 @@
 
                     <select id="type" name="type"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
-                        data-field="type" required>
+                        data-field="type"
+                        required>
+
                         <option value="">Choisir une catégorie</option>
                         <option value="aromatique">Aromatique</option>
                         <option value="interieur">Plante d'intérieur</option>
                         <option value="ornementale">Ornementale</option>
                         <option value="fruitier">Fruitier</option>
                         <option value="exterieur">Plante d'extérieur</option>
+
                     </select>
 
-                    <small class="form-error text-red-600 text-xs hidden" data-error-for="type"
+                    <small class="form-error text-red-600 text-xs hidden"
+                        data-error-for="type"
                         aria-live="polite"></small>
                 </div>
 
@@ -501,11 +465,14 @@
                         Quantité *
                     </label>
 
-                    <input type="number" id="quantite" name="quantite" min="0" step="1" required placeholder="Ex : 20"
+                    <input type="number" id="quantite" name="quantite"
+                        min="0" step="1" required
+                        placeholder="Ex : 20"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
                         data-field="quantite">
 
-                    <small class="form-error text-red-600 text-xs hidden" data-error-for="quantite"
+                    <small class="form-error text-red-600 text-xs hidden"
+                        data-error-for="quantite"
                         aria-live="polite"></small>
                 </div>
 
@@ -515,11 +482,14 @@
                         Prix (DH) *
                     </label>
 
-                    <input type="number" id="prix" name="prix" min="0" step="0.01" required placeholder="Ex : 25.50"
+                    <input type="number" id="prix" name="prix"
+                        min="0" step="0.01" required
+                        placeholder="Ex : 25.50"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
                         data-field="prix">
 
-                    <small class="form-error text-red-600 text-xs hidden" data-error-for="prix"
+                    <small class="form-error text-red-600 text-xs hidden"
+                        data-error-for="prix"
                         aria-live="polite"></small>
                 </div>
 
@@ -532,13 +502,16 @@
                     <select id="exposition" name="exposition"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
                         data-field="exposition">
+
                         <option value="">Choisir</option>
                         <option value="soleil">Soleil</option>
                         <option value="mi-ombre">Mi-ombre</option>
                         <option value="ombre">Ombre</option>
+
                     </select>
 
-                    <small class="form-error text-red-600 text-xs hidden" data-error-for="exposition"
+                    <small class="form-error text-red-600 text-xs hidden"
+                        data-error-for="exposition"
                         aria-live="polite"></small>
                 </div>
 
@@ -551,30 +524,35 @@
                     <select id="arrosage" name="arrosage"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-leaf"
                         data-field="arrosage">
+
                         <option value="">Choisir</option>
                         <option value="faible">Faible</option>
                         <option value="modere">Modéré</option>
                         <option value="frequent">Fréquent</option>
+
                     </select>
 
-                    <small class="form-error text-red-600 text-xs hidden" data-error-for="arrosage"
+                    <small class="form-error text-red-600 text-xs hidden"
+                        data-error-for="arrosage"
                         aria-live="polite"></small>
                 </div>
 
-                <!-- STOCK  -->
+                <!-- STOCK -->
                 <div class="form-group">
                     <label for="seuil" class="block text-sm font-medium mb-2">
                         Seuil d'alerte *
                     </label>
 
-                    <input type="number" id="seuil" name="seuil" min="0" step="1" required placeholder="Ex : 5"
+                    <input type="number" id="seuil" name="seuil"
+                        min="0" step="1" required
+                        placeholder="Ex : 5"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf"
                         data-field="seuil">
 
-                    <small class="form-error text-red-600 text-xs hidden" data-error-for="seuil"
+                    <small class="form-error text-red-600 text-xs hidden"
+                        data-error-for="seuil"
                         aria-live="polite"></small>
                 </div>
-
 
                 <!-- IMAGE -->
                 <div class="form-group">
@@ -582,11 +560,11 @@
                         URL de l'image (facultatif)
                     </label>
 
-                    <input type="url" id="image" name="image" placeholder="https://exemple.com/plante.jpg"
+                    <input type="url" id="image" name="image"
+                        placeholder="https://exemple.com/plante.jpg"
                         class="form-input w-full border border-green-100 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-leaf">
                 </div>
 
-                
                 <!-- FORM ACTIONS -->
                 <div class="md:col-span-2 flex flex-col sm:flex-row gap-3 mt-2">
 
@@ -595,16 +573,14 @@
                         + Ajouter la plante
                     </button>
 
-
                 </div>
 
             </form>
         </section>
 
-
-        <!-- SECTION MODIFICATION -->
+        <!-- ================= EDIT PLANT FORM ================= -->
         <section id="modifier"
-            class="hidden bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6 hidden scroll-mt-6">
+            class="hidden bg-white border border-green-100 rounded-2xl p-5 sm:p-6 mt-6 scroll-mt-6">
 
             <div class="mb-5">
                 <h2 class="text-xl font-bold text-forest">
@@ -616,111 +592,136 @@
                 </p>
             </div>
 
-            <form id="formModification" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form id="formModification"
+                class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-                <!-- Nom -->
+                <!-- NOM -->
                 <div>
                     <label for="editNom" class="block mb-2 font-medium">
                         Nom de la plante *
                     </label>
+
                     <input type="text" id="editNom" required
                         class="w-full border border-green-100 rounded-xl px-4 py-3">
                 </div>
 
-                <!-- Nom scientifique -->
+                <!-- NOM SCIENTIFIQUE -->
                 <div>
                     <label for="editNomScientifique" class="block mb-2 font-medium">
                         Nom scientifique
                     </label>
+
                     <input type="text" id="editNomScientifique"
                         class="w-full border border-green-100 rounded-xl px-4 py-3">
                 </div>
 
-                <!-- Catégorie -->
+                <!-- CATEGORIE -->
                 <div>
                     <label for="editType" class="block mb-2 font-medium">
                         Catégorie *
                     </label>
-                    <select id="editType" required class="w-full border border-green-100 rounded-xl px-4 py-3">
+
+                    <select id="editType" required
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+
                         <option value="">Choisir une catégorie</option>
                         <option value="aromatique">Aromatique</option>
                         <option value="interieur">Plante d'intérieur</option>
                         <option value="ornementale">Ornementale</option>
                         <option value="fruitier">Fruitier</option>
                         <option value="exterieur">Plante d'extérieur</option>
+
                     </select>
                 </div>
 
-                <!-- Quantité -->
+                <!-- QUANTITE -->
                 <div>
                     <label for="editQuantite" class="block mb-2 font-medium">
                         Quantité *
                     </label>
-                    <input type="number" id="editQuantite" min="0" required
+
+                    <input type="number" id="editQuantite"
+                        min="0" required
                         class="w-full border border-green-100 rounded-xl px-4 py-3">
                 </div>
 
-                <!-- Prix -->
+                <!-- PRIX -->
                 <div>
                     <label for="editPrix" class="block mb-2 font-medium">
                         Prix (DH) *
                     </label>
-                    <input type="number" id="editPrix" min="0" step="0.01" required
+
+                    <input type="number" id="editPrix"
+                        min="0" step="0.01" required
                         class="w-full border border-green-100 rounded-xl px-4 py-3">
                 </div>
 
-                <!-- Exposition -->
+                <!-- EXPOSITION -->
                 <div>
                     <label for="editExposition" class="block mb-2 font-medium">
                         Exposition
                     </label>
-                    <select id="editExposition" class="w-full border border-green-100 rounded-xl px-4 py-3">
+
+                    <select id="editExposition"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+
                         <option value="">Choisir</option>
                         <option value="soleil">Soleil</option>
                         <option value="mi-ombre">Mi-ombre</option>
                         <option value="ombre">Ombre</option>
+
                     </select>
                 </div>
 
-                <!-- Arrosage -->
+                <!-- ARROSAGE -->
                 <div>
                     <label for="editArrosage" class="block mb-2 font-medium">
                         Arrosage
                     </label>
-                    <select id="editArrosage" class="w-full border border-green-100 rounded-xl px-4 py-3">
+
+                    <select id="editArrosage"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+
                         <option value="">Choisir</option>
                         <option value="faible">Faible</option>
                         <option value="modere">Modéré</option>
                         <option value="frequent">Fréquent</option>
+
                     </select>
                 </div>
 
-                <!-- Seuil -->
+                <!-- SEUIL -->
                 <div>
                     <label for="editSeuil" class="block mb-2 font-medium">
                         Seuil d'alerte *
                     </label>
-                    <input type="number" id="editSeuil" min="0" required
-                        class="w-full border border-green-100 rounded-xl px-4 py-3">
-                    <div>
-                        <label for="editImage" class="block mb-2 font-medium">
-                            URL de l'image *
-                        </label>
 
-                        <input type="url" id="editImage" name="image" placeholder="https://exemple.com/plante.jpg"
-                            required class="w-full border border-green-100 rounded-xl px-4 py-3">
-                    </div>
-                    >
+                    <input type="number" id="editSeuil"
+                        min="0" required
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
                 </div>
 
-                <!-- Boutons -->
+                <!-- IMAGE -->
+                <div>
+                    <label for="editImage" class="block mb-2 font-medium">
+                        URL de l'image
+                    </label>
+
+                    <input type="url" id="editImage" name="image"
+                        placeholder="https://exemple.com/plante.jpg"
+                        class="w-full border border-green-100 rounded-xl px-4 py-3">
+                </div>
+
+                <!-- BOUTONS -->
                 <div class="md:col-span-2 flex flex-wrap gap-3 mt-3">
 
-                    <button type="submit" class="bg-forest text-white px-6 py-3 rounded-xl">
+                    <button type="submit"
+                        class="bg-forest text-white px-6 py-3 rounded-xl">
                         Enregistrer les modifications
                     </button>
 
-                    <button type="button" id="btnAnnuler" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-xl">
+                    <button type="button" id="btnAnnuler"
+                        class="bg-gray-200 text-gray-700 px-6 py-3 rounded-xl">
                         Annuler
                     </button>
 
@@ -729,31 +730,33 @@
             </form>
         </section>
 
+    </main>
 
-        <!-- ================= FOOTER ================= -->
-        <footer class="bg-forest text-white mt-8">
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-forest text-white mt-8">
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center">
 
-                <div class="flex justify-center items-center gap-2 mb-2">
-                    <span class="text-xl">🌿</span>
-                    <p class="font-bold text-lg">FloraDesk</p>
-                </div>
-
-                <p class="text-sm text-green-100">
-                    Une pépinière bien organisée, un jardin heureux.
-                </p>
-
-                <p class="text-xs text-green-200 mt-4">
-                    © 2026 FloraDesk — Tous droits réservés.
-                </p>
-
+            <div class="flex justify-center items-center gap-2 mb-2">
+                <span class="text-xl">🌿</span>
+                <p class="font-bold text-lg">FloraDesk</p>
             </div>
 
-        </footer>
+            <p class="text-sm text-green-100">
+                Une pépinière bien organisée, un jardin heureux.
+            </p>
 
-        <script type="module" src="./src/main.js"></script>
+            <p class="text-xs text-green-200 mt-4">
+                © 2026 FloraDesk — Tous droits réservés.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/meteo.js"></script>
 
 </body>
-
 </html>

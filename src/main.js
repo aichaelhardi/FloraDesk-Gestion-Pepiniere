@@ -8,6 +8,11 @@ import {
 } from "./api.js";
 import { validerFormulaire } from "./validation.js";
 
+
+
+
+
+
 const form = document.querySelector("#formPlante");
 const container = document.querySelector("#plants-container");
 
@@ -387,3 +392,5 @@ categorie.addEventListener("change", (e) => {
         afficherPlantes(CResult)
     }
     });
+    
+
