@@ -144,9 +144,9 @@ container.addEventListener("click", (e) => {
         document.querySelector("#editType").value = plante.category;
         document.querySelector("#editQuantite").value = plante.quantity;
         document.querySelector("#editPrix").value = plante.price;
-        document.querySelector("#editExposition").value = plante.exposition;
-        document.querySelector("#editArrosage").value = plante.watering;
-        document.querySelector("#editSeuil").value = plante.seuil;
+        document.querySelector("#editExposition").value = plante.Exposure;
+        document.querySelector("#editArrosage").value = plante.Watering;
+        document.querySelector("#editSeuil").value = plante.stock;
         document.querySelector("#editImage").value = plante.image;
 
         // Aller automatiquement vers le formulaire
@@ -165,7 +165,7 @@ formModification.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const planteModifiee = {
-
+         
         name: document.querySelector("#editNom").value,
         scientificName: document.querySelector("#editNomScientifique").value,
         category: document.querySelector("#editType").value,

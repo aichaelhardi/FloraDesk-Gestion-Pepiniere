@@ -20,10 +20,10 @@ export async function afficherPlantes(result) {
 
             // Créer une carte
             const card = document.createElement("article");
-            card.dataset.id = plante.id;
+           
 
 
-            card.className = "bg-white border border-green-100 rounded-2xl p-4";
+          
 
             // Vérifier le stock
             let stock;
@@ -41,9 +41,7 @@ export async function afficherPlantes(result) {
                 alt="${plante.name}"
                class="w-full h-48 object-cover rounded-xl">
                     
-                    <h3 class="font-bold text-lg text-forest mt-3">
-                        ${plante.id}
-                    </h3>
+                  
                       <h3 class="font-bold text-lg text-forest mt-3">
                         ${plante.name}
                     </h3>

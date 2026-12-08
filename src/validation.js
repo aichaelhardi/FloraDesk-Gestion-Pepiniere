@@ -137,6 +137,7 @@ export function validerFormulaire() {
     // Si le formulaire est valide
     if (valide) {
         return {
+            
             name: inputNom.value.trim(),
             scientificName: inputScience.value.trim(),
             category: inputCategory.value,
@@ -147,6 +148,7 @@ export function validerFormulaire() {
             seuil: Number(inputStock.value),
             image: inputImage.value.trim()
         };
+        
     }
 
     return null;
