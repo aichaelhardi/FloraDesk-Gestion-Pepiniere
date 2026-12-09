@@ -1,4 +1,8 @@
 
+
+// gerer les evenements et coordonneer application
+
+
 import { afficherPlantes } from "./ui.js";
 import {
     chargerPlantes,
@@ -249,15 +253,16 @@ const references = document.querySelector("#totalReferences");
 references.textContent = totalReferences;
 
 
-// dashboard KPI calcul du plantes en stock faible avec filter
+// // dashboard KPI calcul du plantes en stock faible avec filter
 
-const stockFaible = plantes.filter(p => p.quantity < 5);
+// const stockFaible = plantes.filter(p => p.quantity < 5);
 
-const nombreStockFaible = stockFaible.length;
+// const nombreStockFaible = stockFaible.length;
 
-const stockFaibleElement = document.querySelector("#stockFaible");
+// const stockFaibleElement = document.querySelector("#stockFaible");
 
-stockFaibleElement.textContent = nombreStockFaible;
+// stockFaibleElement.textContent = nombreStockFaible;
+
 
 // dashboard KPI calcul du valeur financiére avec reduce
 

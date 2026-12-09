@@ -1,5 +1,11 @@
 const url = "http://localhost:3000/plants";
 
+
+
+// sert a comminuquer avec server
+
+
+
 // Récupérer les plantes (GET)
 export async function chargerPlantes() {
 

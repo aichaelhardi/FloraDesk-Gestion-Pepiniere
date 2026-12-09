@@ -1,4 +1,6 @@
 
+// afficher les plantes de la page
+
 export async function afficherPlantes(result) {
 
     const container = document.querySelector("#plants-container");
@@ -31,10 +33,10 @@ export async function afficherPlantes(result) {
 
             if (plante.quantity <= 5) {
                 stock = "Stock critique";
-                couleurStock = " text-red-700";
+                couleurStock ="text-red-700";
             } else {
                 stock = "Disponible";
-                couleurStock =" text-green-700";
+                couleurStock ="text-green-700";
             }
 
             // Afficher les informations

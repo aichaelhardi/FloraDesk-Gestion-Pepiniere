@@ -1,4 +1,9 @@
 
+
+
+//verifie les donnes de formulaire
+
+
 // Récupération des champs du formulaire d'ajout
 const inputNom = document.getElementById("nom");
 const inputScience = document.getElementById("nomScientifique");

@@ -14,11 +14,11 @@
     {
       "name": "Basilic Grand Vo",
       "scientificName": "Ocimum basilicum",
-      "category": "interieur",
+      "category": "aromatique",
       "quantity": 23,
       "price": 1,
-      "exposition": "mi-ombre",
-      "watering": "modere",
+      "exposition": "soleil",
+      "watering": "faible",
       "seuil": 5,
       "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80",
       "id": "plt-003"
